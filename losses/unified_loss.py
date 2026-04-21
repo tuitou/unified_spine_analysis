@@ -157,8 +157,11 @@ class UnifiedSpineLoss(nn.Module):
                  nll_weight: float = 1e-6,
                  consistency_weight: float = 10.0,
                  emd_weight: float = 0.1,
+                 # 几何约束权重（Stage 1 + Stage 2）
+                 geometry_weight: float = 0.1,
                  # 多任务损失权重
                  cobb_weight: float = 1.0,
+                 cobb_refined_weight: float = 0.5,
                  detection_weight: float = 1.0,
                  keypoint_weight: float = 0.5,
                  centerline_weight: float = 0.3,
@@ -169,17 +172,19 @@ class UnifiedSpineLoss(nn.Module):
                  use_dynamic_weighting: bool = False,
                  huber_delta: float = 5.0):
         super().__init__()
-        
+
         # 权重
         self.denoise_weight = denoise_weight
         self.nll_weight = nll_weight
         self.consistency_weight = consistency_weight
         self.emd_weight = emd_weight
+        self.geometry_weight = geometry_weight
         self.cobb_weight = cobb_weight
+        self.cobb_refined_weight = cobb_refined_weight
         self.detection_weight = detection_weight
         self.keypoint_weight = keypoint_weight
         self.centerline_weight = centerline_weight
-        
+
         # 特性
         self.use_uncertainty = use_uncertainty
         self.use_focal_loss = use_focal_loss
@@ -318,11 +323,35 @@ class UnifiedSpineLoss(nn.Module):
         if 'centerline_points' in outputs and 'centerline_points' in targets:
             pred_centerline = outputs['centerline_points']
             target_centerline = targets['centerline_points']
-            
+
             centerline_loss = self.mse_loss(pred_centerline, target_centerline)
             losses['centerline_loss'] = centerline_loss
             total_loss = total_loss + self.centerline_weight * centerline_loss
-        
+
+        # ==================== 6. 几何约束损失（连续性 + 曲率平滑）====================
+        # 贯穿 Stage 1（去噪点云）和 Stage 2（encoder中心点）
+        geo_loss = torch.tensor(0.0, device=total_loss.device)
+        if 'geometry_loss' in outputs:
+            geo_loss = geo_loss + outputs['geometry_loss']
+            losses['geometry_loss_pts'] = outputs['geometry_loss']
+        if 'geometry_loss_center' in outputs:
+            geo_loss = geo_loss + outputs['geometry_loss_center']
+            losses['geometry_loss_center'] = outputs['geometry_loss_center']
+        if geo_loss.item() > 0:
+            losses['geometry_loss'] = geo_loss
+            total_loss = total_loss + self.geometry_weight * geo_loss
+
+        # ==================== 7. Uncertainty-Fusion 精化 Cobb 角损失 ====================
+        if 'cobb_angle_refined' in outputs and 'cobb_angle' in targets:
+            cobb_refined_pred = outputs['cobb_angle_refined'].squeeze(-1)
+            cobb_target = targets['cobb_angle'].squeeze(-1)
+            refined_loss = self.huber(cobb_refined_pred, cobb_target) if self.use_huber_loss \
+                else self.mse_loss(cobb_refined_pred, cobb_target)
+            losses['cobb_refined_loss'] = refined_loss
+            total_loss = total_loss + self.cobb_refined_weight * refined_loss
+            with torch.no_grad():
+                losses['cobb_refined_mae'] = torch.abs(cobb_refined_pred - cobb_target).mean()
+
         # ==================== 动态权重调整 ====================
         if self.use_dynamic_weighting and self.training:
             task_losses = [

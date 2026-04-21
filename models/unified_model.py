@@ -501,13 +501,15 @@ class TransformerEncoderBlock(nn.Module):
 
 class PointPatchEmbed(nn.Module):
     """点云 Patch 嵌入"""
-    
-    def __init__(self, num_group: int = 64, group_size: int = 32, 
-                 in_channel: int = 3, embed_dim: int = 384):
+
+    def __init__(self, num_group: int = 64, group_size: int = 32,
+                 in_channel: int = 3, embed_dim: int = 384,
+                 use_longitudinal_fps: bool = True):
         super().__init__()
         self.num_group = num_group
         self.group_size = group_size
-        
+        self.use_longitudinal_fps = use_longitudinal_fps
+
         # 点云编码器
         self.encoder = nn.Sequential(
             nn.Conv1d(in_channel, 128, 1),
@@ -532,7 +534,7 @@ class PointPatchEmbed(nn.Module):
         centroids = torch.zeros(B, npoint, dtype=torch.long, device=xyz.device)
         distance = torch.ones(B, N, device=xyz.device) * 1e10
         farthest = torch.randint(0, N, (B,), device=xyz.device)
-        
+
         for i in range(npoint):
             centroids[:, i] = farthest
             centroid = xyz[torch.arange(B, device=xyz.device), farthest].unsqueeze(1)
@@ -540,9 +542,47 @@ class PointPatchEmbed(nn.Module):
             mask = dist < distance
             distance[mask] = dist[mask]
             farthest = torch.max(distance, dim=-1)[1]
-        
+
         return centroids
-    
+
+    def longitudinal_fps(self, xyz: torch.Tensor, npoint: int) -> torch.Tensor:
+        """
+        纵向感知 FPS：在标准 FPS 距离中混入纵向(Y轴)均匀覆盖项，
+        确保采样中心沿脊柱全长均匀分布，而不仅依赖 3D 欧氏距离。
+        weight=0.5 时，纵向覆盖和空间覆盖各占一半。
+        """
+        B, N, _ = xyz.shape
+        device = xyz.device
+        y = xyz[..., 1]                                          # (B, N)
+        y_min = y.min(dim=1, keepdim=True)[0]
+        y_max = y.max(dim=1, keepdim=True)[0]
+        y_norm = (y - y_min) / (y_max - y_min + 1e-6)           # (B, N) 归一化纵向位置
+
+        centroids = torch.zeros(B, npoint, dtype=torch.long, device=device)
+        dist_3d = torch.ones(B, N, device=device) * 1e10
+        dist_y = torch.ones(B, N, device=device) * 1e10
+        farthest = torch.randint(0, N, (B,), device=device)
+
+        for i in range(npoint):
+            centroids[:, i] = farthest
+            centroid_xyz = xyz[torch.arange(B, device=device), farthest].unsqueeze(1)
+            centroid_y = y_norm[torch.arange(B, device=device), farthest].unsqueeze(1)
+
+            d3 = torch.sum((xyz - centroid_xyz) ** 2, dim=-1)
+            dy = (y_norm - centroid_y) ** 2
+
+            # 更新最小距离（保留各类最近的）
+            mask3 = d3 < dist_3d
+            dist_3d[mask3] = d3[mask3]
+            masky = dy < dist_y
+            dist_y[masky] = dy[masky]
+
+            # 混合距离：0.5 * 3D距离 + 0.5 * 纵向距离
+            combined = 0.5 * dist_3d + 0.5 * dist_y
+            farthest = torch.max(combined, dim=-1)[1]
+
+        return centroids
+
     def forward(self, pts: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         """
         Args:
@@ -553,9 +593,12 @@ class PointPatchEmbed(nn.Module):
             center: (B, num_group, 3)
         """
         B, N, C = pts.shape
-        
-        # FPS 采样中心点
-        center_idx = self.fps(pts, self.num_group)
+
+        # FPS 采样中心点：可选纵向感知模式（保证沿脊柱全长均匀覆盖）
+        if self.use_longitudinal_fps:
+            center_idx = self.longitudinal_fps(pts, self.num_group)
+        else:
+            center_idx = self.fps(pts, self.num_group)
         center = pts[torch.arange(B, device=pts.device).unsqueeze(1), center_idx]  # (B, num_group, 3)
         
         # KNN 分组
@@ -586,23 +629,25 @@ class PointDifEncoder(nn.Module):
     包含 Mask 预训练机制
     """
     
-    def __init__(self, 
+    def __init__(self,
                  num_group: int = 64,
                  group_size: int = 32,
                  embed_dim: int = 384,
                  depth: int = 4,
                  num_heads: int = 6,
                  mlp_ratio: float = 4.0,
-                 mask_ratio: float = 0.6):
+                 mask_ratio: float = 0.6,
+                 use_longitudinal_fps: bool = True):
         super().__init__()
-        
+
         self.num_group = num_group
         self.group_size = group_size
         self.embed_dim = embed_dim
         self.mask_ratio = mask_ratio
-        
-        # Patch 嵌入
-        self.patch_embed = PointPatchEmbed(num_group, group_size, 3, embed_dim)
+
+        # Patch 嵌入（可选纵向感知FPS）
+        self.patch_embed = PointPatchEmbed(num_group, group_size, 3, embed_dim,
+                                           use_longitudinal_fps=use_longitudinal_fps)
         
         # CLS token
         self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
@@ -797,101 +842,207 @@ class SpineAwareDiffusionOperator(nn.Module):
             'curvature': features['curvature'],
             'y_relative': features['y_relative']
         }
-        
+
         return noise_weights, info
+
+    def compute_geometry_loss(self, points: torch.Tensor) -> torch.Tensor:
+        """
+        几何约束损失，同时惩罚：
+          1. 连续性违反：沿纵向排序后相邻椎体的间距方差（鼓励等间距）
+          2. 曲率不平滑：相邻段曲率突变（鼓励平滑弯曲）
+
+        Args:
+            points: (B, N, 3) 去噪后或平滑后的点云
+
+        Returns:
+            scalar loss（均值，可直接加入总损失）
+        """
+        B, N, _ = points.shape
+
+        # 按纵向(Y轴)排序，构造脊柱序列
+        y_vals = points[..., 1]                                  # (B, N)
+        sort_idx = torch.argsort(y_vals, dim=1)                  # (B, N)
+        si = sort_idx.unsqueeze(-1).expand(-1, -1, 3)
+        pts_sorted = torch.gather(points, 1, si)                 # (B, N, 3)
+
+        # ---- 1. 连续性约束：相邻点间距方差 ----
+        diffs = pts_sorted[:, 1:, :] - pts_sorted[:, :-1, :]    # (B, N-1, 3)
+        step_dist = torch.norm(diffs, dim=-1)                    # (B, N-1)
+        # 鼓励间距均匀：惩罚相邻步长之差的平方
+        step_var = (step_dist[:, 1:] - step_dist[:, :-1]) ** 2  # (B, N-2)
+        continuity_loss = step_var.mean()
+
+        # ---- 2. 曲率平滑约束：三点曲率变化量 ----
+        # 使用离散 Menger 曲率近似：对三点 (p_{t-1}, p_t, p_{t+1}) 计算叉积模长
+        p0 = pts_sorted[:, :-2, :]                              # (B, N-2, 3)
+        p1 = pts_sorted[:, 1:-1, :]
+        p2 = pts_sorted[:, 2:, :]
+        v1 = p1 - p0
+        v2 = p2 - p1
+        cross = torch.cross(v1, v2, dim=-1)                     # (B, N-2, 3)
+        curvature_seq = torch.norm(cross, dim=-1)               # (B, N-2)
+        # 惩罚曲率突变
+        curv_change = (curvature_seq[:, 1:] - curvature_seq[:, :-1]) ** 2  # (B, N-3)
+        curvature_loss = curv_change.mean()
+
+        return continuity_loss + curvature_loss
 
 
 class KalmanSmoother(nn.Module):
     """
-    卡尔曼平滑器
-    用于增强点云结构的连续性
+    序列卡尔曼平滑器（Rauch-Tung-Striebel smoother）
+    对脊柱点云按纵向(Y轴)排序后做前向滤波+后向平滑，
+    自适应学习过程噪声和测量噪声。
     """
-    
-    def __init__(self, dim: int = 3, process_noise: float = 0.01, 
-                 measurement_noise: float = 0.1, use_adaptive: bool = True):
+
+    def __init__(self, dim: int = 3, use_adaptive: bool = True):
         super().__init__()
         self.dim = dim
-        self.state_dim = dim * 2  # 位置 + 速度
-        self.process_noise = process_noise
-        self.measurement_noise = measurement_noise
         self.use_adaptive = use_adaptive
-        
+
+        # 可学习的对数噪声参数（初始值对应 Q≈0.01, R≈0.1）
+        self.log_q = nn.Parameter(torch.tensor(-4.6))   # log(0.01)
+        self.log_r = nn.Parameter(torch.tensor(-2.3))   # log(0.1)
+
         if use_adaptive:
-            self.process_noise_net = nn.Sequential(
+            # 根据局部点云密度自适应调整 R
+            self.noise_adapter = nn.Sequential(
                 nn.Linear(dim, 32),
                 nn.ReLU(),
                 nn.Linear(32, 1),
                 nn.Softplus()
             )
-            self.measurement_noise_net = nn.Sequential(
-                nn.Linear(dim, 32),
-                nn.ReLU(),
-                nn.Linear(32, 1),
-                nn.Softplus()
-            )
-    
-    def forward(self, noisy_points: torch.Tensor, denoised_points: torch.Tensor, 
-                num_steps: int = 5) -> torch.Tensor:
+
+    def forward(self, noisy_points: torch.Tensor, denoised_points: torch.Tensor,
+                num_steps: int = 1) -> torch.Tensor:
         """
-        卡尔曼平滑
-        
         Args:
-            noisy_points: 噪声点云 (B, N, 3)
-            denoised_points: 去噪后的点云 (B, N, 3)
-            num_steps: 迭代步数
-        
+            noisy_points:   (B, N, 3) 原始噪声点云，用于自适应噪声估计
+            denoised_points:(B, N, 3) Flow去噪后点云，作为卡尔曼观测序列
+
         Returns:
-            平滑后的点云 (B, N, 3)
+            smoothed: (B, N, 3) 卡尔曼平滑后的点云
         """
-        B, N, _ = denoised_points.shape
+        B, N, D = denoised_points.shape
         device = denoised_points.device
-        
-        # 初始化状态
-        state = torch.cat([
-            denoised_points,
-            torch.zeros(B, N, self.dim, device=device)
-        ], dim=-1)
-        
-        # 初始协方差
-        P = 0.1 * torch.eye(self.state_dim, device=device).unsqueeze(0).unsqueeze(0)
-        P = P.expand(B, N, -1, -1)
-        
-        # 状态转移矩阵
-        F = torch.eye(self.state_dim, device=device)
-        F[:self.dim, self.dim:] = torch.eye(self.dim, device=device)
-        
-        # 观测矩阵
-        H = torch.zeros(self.dim, self.state_dim, device=device)
-        H[:, :self.dim] = torch.eye(self.dim, device=device)
-        
-        # 简化的卡尔曼平滑：使用指数移动平均
-        # 避免复杂的矩阵运算，更加稳定
-        alpha = 0.8  # 平滑系数
-        smoothed = denoised_points.clone()
-        
-        for _ in range(num_steps):
-            # 计算邻域平均（简化的预测步骤）
-            # 使用与原始点的加权平均
-            smoothed = alpha * smoothed + (1 - alpha) * denoised_points
-        
+
+        # 按脊柱纵向 (Y轴) 对点排序，构造时间序列
+        y_vals = denoised_points[..., 1]                      # (B, N)
+        sort_idx = torch.argsort(y_vals, dim=1)               # (B, N)
+        inv_idx = torch.argsort(sort_idx, dim=1)              # (B, N) 用于还原顺序
+
+        # gather排序后的观测序列
+        si = sort_idx.unsqueeze(-1).expand(-1, -1, D)
+        obs = torch.gather(denoised_points, 1, si)            # (B, N, 3)
+
+        Q = torch.exp(self.log_q)   # 标量过程噪声方差
+        R_base = torch.exp(self.log_r)
+
+        if self.use_adaptive:
+            # 用噪声点云估计局部观测噪声
+            ni = sort_idx.unsqueeze(-1).expand(-1, -1, D)
+            noisy_sorted = torch.gather(noisy_points, 1, ni)  # (B, N, 3)
+            R_adapt = self.noise_adapter(noisy_sorted).squeeze(-1)  # (B, N)
+            R_seq = R_base * R_adapt                          # (B, N)
+        else:
+            R_seq = R_base * torch.ones(B, N, device=device)
+
+        # ---- 前向卡尔曼滤波 ----
+        # 状态 x̂: (B, N, 3)；协方差 P: (B, N, 1)（各维独立标量协方差）
+        x_pred = obs[:, 0:1, :]                               # 初始预测 = 第一个观测
+        P_pred = torch.ones(B, 1, 1, device=device) * 0.1
+
+        xf = torch.zeros(B, N, D, device=device)             # 前向滤波均值
+        Pf = torch.zeros(B, N, 1, device=device)             # 前向滤波协方差
+
+        for t in range(N):
+            R_t = R_seq[:, t:t+1, None]                       # (B, 1, 1)
+            z_t = obs[:, t:t+1, :]                            # (B, 1, 3)
+
+            # 更新（H=I, 观测直接是位置）
+            K = P_pred / (P_pred + R_t)                       # (B, 1, 1) Kalman gain
+            x_upd = x_pred + K * (z_t - x_pred)              # (B, 1, 3)
+            P_upd = (1 - K) * P_pred                          # (B, 1, 1)
+
+            xf[:, t:t+1, :] = x_upd
+            Pf[:, t:t+1, :] = P_upd
+
+            # 预测下步（匀速模型：x_{t+1|t} = x_{t|t}）
+            x_pred = x_upd
+            P_pred = P_upd + Q
+
+        # ---- 后向 RTS 平滑 ----
+        xs = xf.clone()
+        Ps = Pf.clone()
+
+        for t in range(N - 2, -1, -1):
+            P_next_pred = Pf[:, t:t+1, :] + Q               # (B, 1, 1)
+            G = Pf[:, t:t+1, :] / (P_next_pred + 1e-8)      # 平滑增益 (B, 1, 1)
+            xs[:, t:t+1, :] = xf[:, t:t+1, :] + G * (xs[:, t+1:t+2, :] - xf[:, t:t+1, :])
+            Ps[:, t:t+1, :] = Pf[:, t:t+1, :] + G ** 2 * (Ps[:, t+1:t+2, :] - P_next_pred)
+
+        # 还原原始点顺序
+        ii = inv_idx.unsqueeze(-1).expand(-1, -1, D)
+        smoothed = torch.gather(xs, 1, ii)                    # (B, N, 3)
         return smoothed
 
 
 # ==================== 多任务输出头 ====================
 
+class UncertaintyFusion(nn.Module):
+    """
+    不确定性融合模块：将各任务的不确定性作为软权重对全局特征进行加权融合，
+    输出更可靠的最终表示（Final Output），供 Cobb 角精化使用。
+
+    各任务不确定性越低 → 该任务特征权重越大 → 对最终输出贡献越大。
+    """
+
+    def __init__(self, feat_dim: int, num_tasks: int = 4):
+        super().__init__()
+        self.num_tasks = num_tasks
+        # 将每个任务的不确定性标量映射为 feat_dim 维加权向量
+        self.uncertainty_proj = nn.Linear(num_tasks, feat_dim)
+        self.gate = nn.Sigmoid()
+        self.output_proj = nn.Sequential(
+            nn.Linear(feat_dim, feat_dim),
+            nn.LayerNorm(feat_dim),
+            nn.ReLU(inplace=True)
+        )
+
+    def forward(self, shared_feat: torch.Tensor,
+                uncertainties: List[torch.Tensor]) -> torch.Tensor:
+        """
+        Args:
+            shared_feat: (B, feat_dim)  共享特征
+            uncertainties: list of (B, 1) tensors, one per task
+
+        Returns:
+            fused: (B, feat_dim)  融合后的最终特征
+        """
+        # 堆叠为 (B, num_tasks)
+        unc = torch.cat(uncertainties, dim=-1)                # (B, num_tasks)
+        # 不确定性越小 → 置信度权重越大，用 exp(-unc) 软化
+        conf = torch.exp(-unc)                                 # (B, num_tasks)
+        conf = conf / (conf.sum(dim=-1, keepdim=True) + 1e-8) # 归一化
+        gate_vec = self.gate(self.uncertainty_proj(conf))      # (B, feat_dim)
+        fused = self.output_proj(shared_feat * gate_vec)
+        return fused
+
+
 class MultiTaskHead(nn.Module):
     """
     多任务输出头
     同时输出：Cobb角、端椎检测、关键点定位、中心线回归、不确定性估计
+    并通过 UncertaintyFusion 将各任务不确定性融合为可靠的 Final Output。
     """
-    
-    def __init__(self, embed_dim: int = 384, num_group: int = 64, 
+
+    def __init__(self, embed_dim: int = 384, num_group: int = 64,
                  use_uncertainty: bool = True):
         super().__init__()
         self.embed_dim = embed_dim
         self.num_group = num_group
         self.use_uncertainty = use_uncertainty
-        
+
         # 共享特征层
         self.shared = nn.Sequential(
             nn.Linear(embed_dim * 2, 512),
@@ -902,46 +1053,61 @@ class MultiTaskHead(nn.Module):
             nn.BatchNorm1d(256),
             nn.ReLU(inplace=True)
         )
-        
-        # Cobb角回归
+
+        # Cobb角回归（基础预测，后续会被 uncertainty-fused 版本精化）
         self.cobb_head = nn.Sequential(
             nn.Linear(256, 128),
             nn.ReLU(inplace=True),
             nn.Linear(128, 1)
         )
-        
-        # 不确定性估计
+
+        # 各任务不确定性头（每任务独立预测置信度）
         if use_uncertainty:
-            self.uncertainty_head = nn.Sequential(
-                nn.Linear(256, 128),
+            def _unc_head():
+                return nn.Sequential(
+                    nn.Linear(256, 64),
+                    nn.ReLU(inplace=True),
+                    nn.Linear(64, 1),
+                    nn.Softplus()
+                )
+            self.cobb_uncertainty = _unc_head()
+            self.vertebrae_uncertainty = _unc_head()
+            self.keypoint_uncertainty = _unc_head()
+            self.centerline_uncertainty = _unc_head()
+
+            # 不确定性融合模块 (4 tasks)
+            self.uncertainty_fusion = UncertaintyFusion(feat_dim=256, num_tasks=4)
+
+            # Cobb 角精化头（基于融合后的 final feature）
+            self.cobb_refined_head = nn.Sequential(
+                nn.Linear(256, 64),
                 nn.ReLU(inplace=True),
-                nn.Linear(128, 1),
-                nn.Softplus()
+                nn.Linear(64, 1)
             )
-        
-        # 端椎检测（3类：上端椎、下端椎、顶椎）
+
+        # 端椎检测（4类：0=正常, 1=上端椎, 2=下端椎, 3=顶椎）
         self.vertebrae_head = nn.Sequential(
             nn.Linear(embed_dim, 256),
             nn.ReLU(inplace=True),
             nn.Linear(256, 128),
             nn.ReLU(inplace=True),
-            nn.Linear(128, 3)
+            nn.Linear(128, 4)
         )
-        
+
         # 关键点偏移
         self.keypoint_head = nn.Sequential(
             nn.Linear(embed_dim, 256),
             nn.ReLU(inplace=True),
             nn.Linear(256, 3)
         )
-        
+
         # 中心线回归
         self.centerline_head = nn.Sequential(
             nn.Linear(embed_dim, 256),
             nn.ReLU(inplace=True),
             nn.Linear(256, 3)
         )
-    
+
     def forward(self, cls_token: torch.Tensor, patch_tokens: torch.Tensor) -> Dict[str, torch.Tensor]:
         """
         Args:
@@ -949,33 +1115,40 @@ class MultiTaskHead(nn.Module):
             patch_tokens: (B, num_group, embed_dim)
         """
         B = cls_token.shape[0]
-        
+
         # 全局特征
         global_feat = torch.cat([
             cls_token,
             patch_tokens.max(dim=1)[0]
         ], dim=-1)
-        
+
         shared_feat = self.shared(global_feat)
-        
+
         outputs = {}
-        
-        # Cobb角
+
+        # 各任务预测
         outputs['cobb_angle'] = self.cobb_head(shared_feat)
-        
-        # 不确定性
-        if self.use_uncertainty:
-            outputs['uncertainty'] = self.uncertainty_head(shared_feat)
-        
-        # 端椎检测
         outputs['end_vertebrae_logits'] = self.vertebrae_head(patch_tokens)
-        
-        # 关键点偏移
         outputs['keypoint_offsets'] = self.keypoint_head(patch_tokens)
-        
-        # 中心线
         outputs['centerline_points'] = self.centerline_head(patch_tokens)
-        
+
+        if self.use_uncertainty:
+            # 各任务不确定性
+            u_cobb = self.cobb_uncertainty(shared_feat)                           # (B, 1)
+            u_vert = self.vertebrae_uncertainty(shared_feat)                      # (B, 1)
+            u_kpt = self.keypoint_uncertainty(shared_feat)                        # (B, 1)
+            u_cl = self.centerline_uncertainty(shared_feat)                       # (B, 1)
+
+            outputs['uncertainty'] = u_cobb                                       # 保持兼容
+            outputs['uncertainty_vertebrae'] = u_vert
+            outputs['uncertainty_keypoint'] = u_kpt
+            outputs['uncertainty_centerline'] = u_cl
+
+            # Uncertainty-Fusion → 精化 Cobb 角
+            final_feat = self.uncertainty_fusion(shared_feat, [u_cobb, u_vert, u_kpt, u_cl])
+            outputs['cobb_angle_refined'] = self.cobb_refined_head(final_feat)
+            outputs['final_feature'] = final_feat
+
         return outputs
 
 
@@ -1010,7 +1183,10 @@ class UnifiedSpineAnalysisModel(nn.Module):
         self.use_spine_aware = config.get('use_spine_aware', True)
         self.use_kalman = config.get('use_kalman', True)
         self.use_encoder_mask = config.get('use_encoder_mask', True)
-        
+        self.use_longitudinal_fps = config.get('use_longitudinal_fps', True)
+        self.use_geometry_constraint = config.get('use_geometry_constraint', True)
+        self.use_uncertainty_fusion = config.get('use_uncertainty_fusion', True)
+
         # 1. PD-Flow 去噪骨干
         if self.use_denoising:
             self.deflow = DenoiseFlowBackbone(
@@ -1018,15 +1194,16 @@ class UnifiedSpineAnalysisModel(nn.Module):
                 nflow_module=config.get('nflow_module', 8),
                 aug_channel=config.get('aug_channel', 32)
             )
-        
-        # 2. PointDif Transformer 编码器
+
+        # 2. PointDif Transformer 编码器（含纵向感知FPS开关）
         self.encoder = PointDifEncoder(
             num_group=self.num_group,
             group_size=self.group_size,
             embed_dim=self.embed_dim,
             depth=self.depth,
             num_heads=self.num_heads,
-            mask_ratio=config.get('mask_ratio', 0.6)
+            mask_ratio=config.get('mask_ratio', 0.6),
+            use_longitudinal_fps=self.use_longitudinal_fps
         )
         
         # 3. 脊柱感知扩散算子
@@ -1061,41 +1238,52 @@ class UnifiedSpineAnalysisModel(nn.Module):
             输出字典（预测结果或损失）
         """
         outputs = {}
-        
-        # 1. 点云去噪
+
+        # 1. 点云去噪 (Stage 1: Flow-based denoising)
         if self.use_denoising:
             denoised_pts, nll, disentangle_loss = self.deflow(pts, clean_pts)
             outputs['nll'] = nll
             outputs['disentangle_loss'] = disentangle_loss
-            
-            # 使用卡尔曼平滑
+
+            # Stage 1 → Stage 2-3 过渡：卡尔曼平滑
             if self.use_kalman:
                 denoised_pts = self.kalman(pts, denoised_pts)
-            
+
             outputs['denoised_points'] = denoised_pts
             encoder_input = denoised_pts
         else:
             encoder_input = pts
-        
-        # 2. 脊柱感知特征
+
+        # 2. 脊柱感知特征 + 几何约束（Stage 1 输出上施加）
         if self.use_spine_aware:
             noise_weights, spine_info = self.spine_operator(encoder_input)
             outputs['spine_info'] = spine_info
-        
-        # 3. Transformer 编码（use_encoder_mask=False 时不用 mask，保证 center/keypoint/centerline 维度一致以计算几何损失）
+            # 几何约束损失（可通过 use_geometry_constraint 关闭，用于消融）
+            if training and self.use_geometry_constraint:
+                outputs['geometry_loss'] = self.spine_operator.compute_geometry_loss(encoder_input)
+
+        # 3. Transformer 编码（Prior-guided，FPS 采样策略由 use_longitudinal_fps 控制）
         use_mask = training and getattr(self, 'use_encoder_mask', True)
         tokens, center, mask = self.encoder(encoder_input, use_mask=use_mask)
-        
+
         cls_token = tokens[:, 0]
         patch_tokens = tokens[:, 1:]
-        
+
         outputs['center'] = center
         outputs['mask'] = mask
-        
-        # 4. 多任务输出
+
+        # Stage 2 几何约束：施加于 encoder 的 patch 中心点
+        if training and self.use_spine_aware and self.use_geometry_constraint:
+            outputs['geometry_loss_center'] = self.spine_operator.compute_geometry_loss(center)
+
+        # 4. 多任务输出（含 Uncertainty-Fusion 精化 Cobb）
         task_outputs = self.output_head(cls_token, patch_tokens)
+        # 若关闭 uncertainty_fusion，将 refined 输出移除，避免 loss 计入
+        if not self.use_uncertainty_fusion and 'cobb_angle_refined' in task_outputs:
+            task_outputs.pop('cobb_angle_refined', None)
+            task_outputs.pop('final_feature', None)
         outputs.update(task_outputs)
-        
+
         return outputs
     
     def denoise(self, noisy_pts: torch.Tensor) -> torch.Tensor:
