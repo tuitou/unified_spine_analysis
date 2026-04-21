@@ -1,0 +1,87 @@
+[
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Bend/Data_raw/Points_cloud0116090525.ply",
+    "cobb_angle": 13.0,
+    "subject_id": "zhang yingshan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Bend/Data_raw/Points_cloud0116110850.ply",
+    "cobb_angle": 8.0,
+    "subject_id": "shao yihan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117092818.ply",
+    "cobb_angle": 13.0,
+    "subject_id": "wang yinglu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123083848.ply",
+    "cobb_angle": 16.0,
+    "subject_id": "han sirui"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123105812.ply",
+    "cobb_angle": 8.0,
+    "subject_id": "xia shuai"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130092546.ply",
+    "cobb_angle": 25.0,
+    "subject_id": "chang yating"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130094438.ply",
+    "cobb_angle": 11.0,
+    "subject_id": "sun yuehao"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130100615.ply",
+    "cobb_angle": 4.0,
+    "subject_id": "guo miaolin"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130103602.ply",
+    "cobb_angle": 15.0,
+    "subject_id": "cao yuan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130110141.ply",
+    "cobb_angle": 7.0,
+    "subject_id": "cui zhaohe"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130112812.ply",
+    "cobb_angle": 6.0,
+    "subject_id": "li yihan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130143818.ply",
+    "cobb_angle": 13.0,
+    "subject_id": "wang yinglu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130154757.ply",
+    "cobb_angle": 25.0,
+    "subject_id": "li qiuchen"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131084545.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "li hongyu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131103214.ply",
+    "cobb_angle": 10.0,
+    "subject_id": "wang yuran"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131112720.ply",
+    "cobb_angle": 8.0,
+    "subject_id": "yin zihang"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131113444.ply",
+    "cobb_angle": 6.0,
+    "subject_id": "liu xiaoyu"
+  }
+]

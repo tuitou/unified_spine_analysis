@@ -1,0 +1,279 @@
+% Standalone version for compilation
+% 独立编译版本 - 可直接使用 pdflatex 编译
+% 
+% 编译命令:
+%   pdflatex pipeline_standalone.tex
+%   
+% 或使用 latexmk:
+%   latexmk -pdf pipeline_standalone.tex
+
+\documentclass[border=10pt]{standalone}
+
+% 必需的包
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% TikZ 库
+\usetikzlibrary{
+    positioning,
+    shapes.geometric,
+    arrows.meta,
+    calc,
+    backgrounds,
+    fit,
+    decorations.pathreplacing
+}
+
+% 定义颜色
+\definecolor{DenoiseOrange}{RGB}{255,220,180}
+\definecolor{DenoiseOrangeDark}{RGB}{220,160,100}
+\definecolor{EncodeBlue}{RGB}{180,210,240}
+\definecolor{EncodeBlueDark}{RGB}{100,150,200}
+\definecolor{OutputGreen}{RGB}{180,230,180}
+\definecolor{OutputGreenDark}{RGB}{100,180,100}
+\definecolor{FeatureGray}{RGB}{245,245,245}
+\definecolor{SpineAwareYellow}{RGB}{255,240,200}
+\definecolor{SpineAwareYellowDark}{RGB}{200,180,100}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    node distance=0.6cm and 0.8cm,
+    % 基础样式
+    basenode/.style={
+        draw,
+        rounded corners=2pt,
+        minimum height=0.7cm,
+        minimum width=1.5cm,
+        align=center,
+        font=\scriptsize,
+        line width=0.5pt
+    },
+    % Stage 1 - 去噪骨干 (橙色系)
+    denoiseblock/.style={
+        basenode,
+        fill=DenoiseOrange,
+        draw=DenoiseOrangeDark
+    },
+    % Stage 2 - 特征编码 (蓝色系)
+    encodeblock/.style={
+        basenode,
+        fill=EncodeBlue,
+        draw=EncodeBlueDark
+    },
+    % Stage 3 - 多任务输出 (绿色系)
+    outputblock/.style={
+        basenode,
+        fill=OutputGreen,
+        draw=OutputGreenDark
+    },
+    % 脊柱感知模块 (黄色系)
+    spineblock/.style={
+        basenode,
+        fill=SpineAwareYellow,
+        draw=SpineAwareYellowDark
+    },
+    % 特征张量 (浅灰色)
+    featurebox/.style={
+        draw,
+        fill=FeatureGray,
+        minimum height=0.5cm,
+        minimum width=0.7cm,
+        font=\tiny,
+        inner sep=2pt
+    },
+    % 输入/输出图像框
+    imagebox/.style={
+        draw,
+        line width=0.5pt,
+        minimum height=1.0cm,
+        minimum width=1.0cm,
+        inner sep=0pt
+    },
+    % 箭头样式
+    arrow/.style={
+        ->,
+        >=Stealth,
+        line width=0.4pt
+    },
+    % 虚线箭头
+    dasharrow/.style={
+        ->,
+        >=Stealth,
+        line width=0.4pt,
+        dashed
+    },
+    % 分隔虚线
+    stagedivider/.style={
+        line width=0.6pt,
+        dashed,
+        gray!70
+    },
+    % 标签样式
+    stagelabel/.style={
+        font=\tiny\bfseries,
+        text=gray!80
+    }
+]
+
+% ==================== Stage 1: Denoising Backbone ====================
+
+% 输入点云
+\node[imagebox] (input) {};
+\node[below=0.05cm of input, font=\tiny] {$\mathbf{P}^{noisy}$};
+
+% 绘制点云示意
+\foreach \x/\y in {-0.25/0.2, 0.1/0.3, 0.2/-0.1, -0.15/-0.2, 0.05/0.1, -0.3/0.0, 0.25/0.15, -0.1/0.25} {
+    \fill[black!50] ($(input.center) + (\x, \y)$) circle (0.6pt);
+}
+
+% PD-Flow 去噪器
+\node[denoiseblock, right=0.8cm of input, minimum width=1.6cm] (pdflow) {PD-Flow\\Denoiser};
+
+% Augment Layer
+\node[denoiseblock, right=0.5cm of pdflow, minimum width=1.4cm] (augment) {Augment\\Layer};
+
+% Flow Assembly
+\node[denoiseblock, right=0.5cm of augment, minimum width=1.8cm] (flowassembly) {Flow Assembly\\$\times 8$};
+
+% LCC 解耦
+\node[denoiseblock, right=0.5cm of flowassembly, minimum width=1.4cm] (lcc) {LCC\\Disentangle};
+
+% 卡尔曼平滑器
+\node[spineblock, right=0.5cm of lcc, minimum width=1.4cm] (kalman) {Kalman\\Smoother};
+
+% 去噪点云
+\node[featurebox, right=0.5cm of kalman] (pclean) {$\hat{\mathbf{P}}$};
+
+% Stage 1 箭头
+\draw[arrow] (input) -- (pdflow);
+\draw[arrow] (pdflow) -- (augment);
+\draw[arrow] (augment) -- (flowassembly);
+\draw[arrow] (flowassembly) -- (lcc);
+\draw[arrow] (lcc) -- (kalman);
+\draw[arrow] (kalman) -- (pclean);
+
+% ==================== Stage 2: Feature Encoding ====================
+
+% Patch Embedding
+\node[encodeblock, right=0.7cm of pclean, minimum width=1.4cm] (patchembed) {Patch\\Embed};
+
+% FPS 采样
+\node[encodeblock, right=0.4cm of patchembed, minimum width=1.0cm] (fps) {FPS};
+
+% Transformer 编码器
+\node[encodeblock, right=0.4cm of fps, minimum width=2.0cm, minimum height=1.0cm] (transformer) {Transformer\\Encoder\\$L=4$};
+
+% 脊柱感知算子
+\node[spineblock, below=0.5cm of transformer, minimum width=1.8cm] (spineaware) {Spine-Aware\\Diffusion};
+
+% CLS Token
+\node[featurebox, right=0.6cm of transformer, yshift=0.25cm] (clstoken) {$\mathbf{T}_{cls}$};
+
+% Patch Tokens  
+\node[featurebox, right=0.6cm of transformer, yshift=-0.25cm] (patchtokens) {$\mathbf{T}_{patch}$};
+
+% Stage 2 箭头
+\draw[arrow] (pclean) -- (patchembed);
+\draw[arrow] (patchembed) -- (fps);
+\draw[arrow] (fps) -- (transformer);
+\draw[arrow] (transformer.east) -- ++(0.2,0) |- (clstoken.west);
+\draw[arrow] (transformer.east) -- ++(0.2,0) |- (patchtokens.west);
+
+% 脊柱感知箭头
+\draw[arrow] (pclean.south) -- ++(0,-0.25) -| (spineaware.west);
+\draw[dasharrow] (spineaware.north) -- (transformer.south);
+
+% ==================== Stage 3: Multi-Task Heads ====================
+
+% Shared MLP
+\node[outputblock, right=0.7cm of clstoken, yshift=-0.25cm, minimum width=1.3cm] (shared) {Shared\\MLP};
+
+% Cobb 角输出
+\node[outputblock, right=0.6cm of shared, yshift=0.7cm, minimum width=1.3cm] (cobbhead) {Cobb\\Head};
+
+% 不确定性输出
+\node[outputblock, right=0.6cm of shared, yshift=0.0cm, minimum width=1.3cm] (unchead) {Uncertainty\\Head};
+
+% 端椎检测
+\node[outputblock, right=0.6cm of shared, yshift=-0.7cm, minimum width=1.3cm] (verthead) {Vertebrae\\Head};
+
+% 关键点检测
+\node[outputblock, below=0.3cm of verthead, minimum width=1.3cm] (keypointhead) {Keypoint\\Head};
+
+% 中心线回归
+\node[outputblock, below=0.3cm of keypointhead, minimum width=1.3cm] (centerhead) {Centerline\\Head};
+
+% 输出结果
+\node[right=0.4cm of cobbhead, font=\tiny] (cobbout) {$\theta_{Cobb}$};
+\node[right=0.4cm of unchead, font=\tiny] (uncout) {$\sigma^2$};
+\node[right=0.4cm of verthead, font=\tiny] (vertout) {$\mathbf{V}_{end}$};
+\node[right=0.4cm of keypointhead, font=\tiny] (kpout) {$\mathbf{K}$};
+\node[right=0.4cm of centerhead, font=\tiny] (clout) {$\mathbf{C}$};
+
+% Stage 3 箭头
+\draw[arrow] (clstoken.east) -- ++(0.15,0) |- (shared.west);
+\draw[arrow] (patchtokens.east) -- ++(0.15,0) |- (shared.west);
+\draw[arrow] (shared.east) -- ++(0.15,0) |- (cobbhead.west);
+\draw[arrow] (shared.east) -- ++(0.15,0) |- (unchead.west);
+\draw[arrow] (patchtokens.east) -- ++(0.35,0) |- (verthead.west);
+\draw[arrow] (patchtokens.east) -- ++(0.35,0) |- (keypointhead.west);
+\draw[arrow] (patchtokens.east) -- ++(0.35,0) |- (centerhead.west);
+
+\draw[arrow] (cobbhead) -- (cobbout);
+\draw[arrow] (unchead) -- (uncout);
+\draw[arrow] (verthead) -- (vertout);
+\draw[arrow] (keypointhead) -- (kpout);
+\draw[arrow] (centerhead) -- (clout);
+
+% ==================== Stage 分隔线 ====================
+
+% Stage 1 和 Stage 2 分隔
+\coordinate (div1) at ($(pclean.east) + (0.35, 0)$);
+\draw[stagedivider] ($(div1) + (0, 1.8)$) -- ($(div1) + (0, -2.8)$);
+
+% Stage 2 和 Stage 3 分隔  
+\coordinate (div2) at ($(patchtokens.east) + (0.35, 0)$);
+\draw[stagedivider] ($(div2) + (0, 2.1)$) -- ($(div2) + (0, -3.3)$);
+
+% ==================== Stage 标签 ====================
+
+\node[stagelabel] at ($(flowassembly.north) + (0, 1.3)$) 
+    {$\longleftarrow$ \textbf{Stage 1: Denoising Backbone} $f(\cdot)$ $\longrightarrow$};
+
+\node[stagelabel] at ($(transformer.north) + (0, 1.3)$) 
+    {$\longleftarrow$ \textbf{Stage 2: Encoding} $\longrightarrow$};
+
+\node[stagelabel] at ($(cobbhead.north) + (0.3, 1.0)$) 
+    {$\longleftarrow$ \textbf{Stage 3: Multi-Task} $\longrightarrow$};
+
+% ==================== 模型名称 ====================
+
+\node[font=\normalsize\bfseries, above=2.0cm of transformer] {\textbf{Unified Spine Analysis Network (USANet)}};
+
+% ==================== 图例 ====================
+
+\begin{scope}[shift={($(input.south west) + (-0.3, -3.5)$)}]
+    \node[denoiseblock, minimum width=1.0cm, minimum height=0.4cm, font=\tiny] at (0,0) {};
+    \node[font=\tiny, right=0.1cm] at (0.6,0) {Denoising};
+    
+    \node[encodeblock, minimum width=1.0cm, minimum height=0.4cm, font=\tiny] at (3,0) {};
+    \node[font=\tiny, right=0.1cm] at (3.6,0) {Encoding};
+    
+    \node[outputblock, minimum width=1.0cm, minimum height=0.4cm, font=\tiny] at (6,0) {};
+    \node[font=\tiny, right=0.1cm] at (6.6,0) {Task Head};
+    
+    \node[spineblock, minimum width=1.0cm, minimum height=0.4cm, font=\tiny] at (9,0) {};
+    \node[font=\tiny, right=0.1cm] at (9.6,0) {Spine-Aware};
+    
+    \draw[arrow] (12.5,0) -- (13.3,0);
+    \node[font=\tiny, right=0.1cm] at (13.4,0) {Data flow};
+    
+    \draw[dasharrow] (15.5,0) -- (16.3,0);
+    \node[font=\tiny, right=0.1cm] at (16.4,0) {Feature guidance};
+\end{scope}
+
+\end{tikzpicture}
+
+\end{document}

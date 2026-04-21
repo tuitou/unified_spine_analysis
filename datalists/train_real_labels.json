@@ -1,0 +1,4297 @@
+[
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Bend/Data_raw/Points_cloud0116085658.ply",
+    "cobb_angle": 7.0,
+    "subject_id": "zhai keyi"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Bend/Data_raw/Points_cloud0116091543.ply",
+    "cobb_angle": 20.0,
+    "subject_id": "xu xiao"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Bend/Data_raw/Points_cloud0116100927.ply",
+    "cobb_angle": 7.0,
+    "subject_id": "zhu zhiyao"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Bend/Data_raw/Points_cloud0116101946.ply",
+    "cobb_angle": 12.0,
+    "subject_id": "cheng xinhang"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Bend/Data_raw/Points_cloud0116105736.ply",
+    "cobb_angle": 10.0,
+    "subject_id": "yang wuzhou"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Bend/Data_raw/Points_cloud0116111802.ply",
+    "cobb_angle": 21.0,
+    "subject_id": "wang xiyang"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117083518.ply",
+    "cobb_angle": 8.0,
+    "subject_id": "liu pengyu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117091332.ply",
+    "cobb_angle": 8.0,
+    "subject_id": "zhou sijia"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117091833.ply",
+    "cobb_angle": 12.0,
+    "subject_id": "li lingrui"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117093921.ply",
+    "cobb_angle": 13.0,
+    "subject_id": "zhang rui"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117094731.ply",
+    "cobb_angle": 12.0,
+    "subject_id": "lou rongjia"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117100021.ply",
+    "cobb_angle": 14.0,
+    "subject_id": "huang zitong"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117102401.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "lu jiaying"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117103118.ply",
+    "cobb_angle": 8.0,
+    "subject_id": "lu chang"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117113130.ply",
+    "cobb_angle": 11.0,
+    "subject_id": "wang zhiyuan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117113829.ply",
+    "cobb_angle": 16.0,
+    "subject_id": "pang yuxuan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117114739.ply",
+    "cobb_angle": 10.0,
+    "subject_id": "han kaiyu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0117120957.ply",
+    "cobb_angle": 16.0,
+    "subject_id": "zhang ruichen"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123091014.ply",
+    "cobb_angle": 4.0,
+    "subject_id": "liu zirui"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123091807.ply",
+    "cobb_angle": 13.0,
+    "subject_id": "he rui"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123093230.ply",
+    "cobb_angle": 11.0,
+    "subject_id": "liu yiming"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123094426.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "liu zeyu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123102841.ply",
+    "cobb_angle": 9.0,
+    "subject_id": "bao pengyu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123103545.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "zhang yitong"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123104140.ply",
+    "cobb_angle": 15.0,
+    "subject_id": "niu zihao"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123105327.ply",
+    "cobb_angle": 6.0,
+    "subject_id": "wang jiaxing"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123110640.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "gu haoyang"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0123112739.ply",
+    "cobb_angle": 22.0,
+    "subject_id": "wang zinian"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0124093035.ply",
+    "cobb_angle": 15.0,
+    "subject_id": "zhu hanxiao"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0124094337.ply",
+    "cobb_angle": 10.0,
+    "subject_id": "hao yuqi"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0124095444.ply",
+    "cobb_angle": 11.0,
+    "subject_id": "lu zheyuan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Bend/Data_raw/Points_cloud0117100850.ply",
+    "cobb_angle": 18.0,
+    "subject_id": "zhou ruitong"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0124105326.ply",
+    "cobb_angle": 22.0,
+    "subject_id": "zhang aimin"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0124145907.ply",
+    "cobb_angle": 30.0,
+    "subject_id": "lu zixuan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0124151613.ply",
+    "cobb_angle": 12.0,
+    "subject_id": "wang haorui"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0126133326.ply",
+    "cobb_angle": 12.0,
+    "subject_id": "zong xihan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0126150221.ply",
+    "cobb_angle": 22.0,
+    "subject_id": "wang ergu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0128144017.ply",
+    "cobb_angle": 23.0,
+    "subject_id": "zhang xiyu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130090452.ply",
+    "cobb_angle": 2.0,
+    "subject_id": "hao yingjie"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130090856.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "zhang jiarui"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130092033.ply",
+    "cobb_angle": 3.0,
+    "subject_id": "liang wanran"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130093200.ply",
+    "cobb_angle": 13.0,
+    "subject_id": "sun yahan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130095414.ply",
+    "cobb_angle": 17.0,
+    "subject_id": "li xinran"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130100930.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "xu zhaocen"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130102040.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "sun wantong"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130102505.ply",
+    "cobb_angle": 8.0,
+    "subject_id": "wang kaize"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130103202.ply",
+    "cobb_angle": 11.0,
+    "subject_id": "lu haojun"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130104103.ply",
+    "cobb_angle": 4.0,
+    "subject_id": "li mingyu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Bend/Data_raw/Points_cloud0116110700.ply",
+    "cobb_angle": 14.0,
+    "subject_id": "sun shaobo"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130111411.ply",
+    "cobb_angle": 11.0,
+    "subject_id": "sun yuchen"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130111930.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "zheng hanxi"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130120147.ply",
+    "cobb_angle": 13.0,
+    "subject_id": "wu tongyu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130143144.ply",
+    "cobb_angle": 10.0,
+    "subject_id": "dou bairui"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130150011.ply",
+    "cobb_angle": 30.0,
+    "subject_id": "li manling"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0130151927.ply",
+    "cobb_angle": 31.0,
+    "subject_id": "yu jiaqi"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131084105.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "zhang yuqiao"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131085133.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "liang"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131085903.ply",
+    "cobb_angle": 8.0,
+    "subject_id": "shi beixi"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131090324.ply",
+    "cobb_angle": 5.0,
+    "subject_id": "zan xintong"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131091251.ply",
+    "cobb_angle": 10.0,
+    "subject_id": "chen weiqi"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131092740.ply",
+    "cobb_angle": 3.0,
+    "subject_id": "liu liming"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131093850.ply",
+    "cobb_angle": 2.0,
+    "subject_id": "gao bohan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131094937.ply",
+    "cobb_angle": 12.0,
+    "subject_id": "kang yuntai"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131101017.ply",
+    "cobb_angle": 2.0,
+    "subject_id": "wang zhihan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131102234.ply",
+    "cobb_angle": 13.0,
+    "subject_id": "mayichen"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131104754.ply",
+    "cobb_angle": 3.0,
+    "subject_id": "zhang yixuan"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131105725.ply",
+    "cobb_angle": 10.0,
+    "subject_id": "yue xinran"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131110329.ply",
+    "cobb_angle": 19.0,
+    "subject_id": "liu ziyu"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131111331.ply",
+    "cobb_angle": 8.0,
+    "subject_id": "liu yunfei"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131112007.ply",
+    "cobb_angle": 12.0,
+    "subject_id": "wang yitong"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131112339.ply",
+    "cobb_angle": 10.0,
+    "subject_id": "li xinhang"
+  },
+  {
+    "point_cloud": "天津筛查数据/深度图/Data_Stand/Data_raw/Points_cloud0131144442.ply",
+    "cobb_angle": 15.0,
+    "subject_id": "zhou ruitong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514084139.ply",
+    "cobb_angle": 20.07985220977104,
+    "subject_id": "gaoshilei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514084252.ply",
+    "cobb_angle": 14.049545102961,
+    "subject_id": "zhangpushuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514084353.ply",
+    "cobb_angle": 29.6455991623082,
+    "subject_id": "gaoshengbo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514084421.ply",
+    "cobb_angle": 17.05908508049136,
+    "subject_id": "liyize"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514084510.ply",
+    "cobb_angle": 20.047035340567362,
+    "subject_id": "wuzexu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514084647.ply",
+    "cobb_angle": 15.07599748790252,
+    "subject_id": "wangzida"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514084751.ply",
+    "cobb_angle": 29.14653552273804,
+    "subject_id": "yuyihan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514084859.ply",
+    "cobb_angle": 33.0209441647552,
+    "subject_id": "xingjiayang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514085050.ply",
+    "cobb_angle": 28.3990345884672,
+    "subject_id": "zhaoshuailu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514085146.ply",
+    "cobb_angle": 25.15536084660916,
+    "subject_id": "shangzisong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514085237.ply",
+    "cobb_angle": 17.86022856543532,
+    "subject_id": "zhangzimo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514085300.ply",
+    "cobb_angle": 20.748853453599438,
+    "subject_id": "zhaoyingbo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514085445.ply",
+    "cobb_angle": 16.412732364457,
+    "subject_id": "tianhaofu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514085507.ply",
+    "cobb_angle": 30.5548064435592,
+    "subject_id": "duyushuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514085645.ply",
+    "cobb_angle": 29.72691549240644,
+    "subject_id": "caozichen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514085714.ply",
+    "cobb_angle": 15.86808460939148,
+    "subject_id": "gusishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514085841.ply",
+    "cobb_angle": 16.109835318536,
+    "subject_id": "sunlixuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514085904.ply",
+    "cobb_angle": 58.4701589006384,
+    "subject_id": "wanghongxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514090133.ply",
+    "cobb_angle": 26.6858586505742,
+    "subject_id": "wangjinhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514090205.ply",
+    "cobb_angle": 34.6607119945848,
+    "subject_id": "zhouda"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514090321.ply",
+    "cobb_angle": 15.78057186659832,
+    "subject_id": "shangzibo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514090457.ply",
+    "cobb_angle": 26.95044886529292,
+    "subject_id": "liuyupei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514090548.ply",
+    "cobb_angle": 27.61074932226288,
+    "subject_id": "zhaojiaming"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514090633.ply",
+    "cobb_angle": 14.61684313708156,
+    "subject_id": "liusheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514090729.ply",
+    "cobb_angle": 18.181942912071122,
+    "subject_id": "renjunming"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514090950.ply",
+    "cobb_angle": 24.42147386732752,
+    "subject_id": "niuqisi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514091019.ply",
+    "cobb_angle": 26.07608872807388,
+    "subject_id": "lizilong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514091135.ply",
+    "cobb_angle": 25.7712885279864,
+    "subject_id": "zhangboheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514091204.ply",
+    "cobb_angle": 23.128878548412,
+    "subject_id": "zhoudayi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514091420.ply",
+    "cobb_angle": 26.07152297778672,
+    "subject_id": "zhaojunyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514091658.ply",
+    "cobb_angle": 28.05167711804572,
+    "subject_id": "zhangbohan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514091747.ply",
+    "cobb_angle": 31.606496930583,
+    "subject_id": "pengweihan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514091804.ply",
+    "cobb_angle": 41.4175616361188,
+    "subject_id": "guozishang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514091916.ply",
+    "cobb_angle": 26.24986678016024,
+    "subject_id": "pengziyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514092141.ply",
+    "cobb_angle": 25.549015065858,
+    "subject_id": "xuzihang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514092231.ply",
+    "cobb_angle": 38.5912037809824,
+    "subject_id": "zhangyunxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514092457.ply",
+    "cobb_angle": 31.2995367235808,
+    "subject_id": "chenyuze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514092554.ply",
+    "cobb_angle": 27.04315423380856,
+    "subject_id": "xinluhang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514092846.ply",
+    "cobb_angle": 17.14741288535932,
+    "subject_id": "wangzizhen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514092930.ply",
+    "cobb_angle": 24.92686569301668,
+    "subject_id": "liuzibo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514093043.ply",
+    "cobb_angle": 32.82195726735852,
+    "subject_id": "wangmishun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514093100.ply",
+    "cobb_angle": 14.98357619678356,
+    "subject_id": "liutianyou"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514093442.ply",
+    "cobb_angle": 21.40815018741964,
+    "subject_id": "zhangxiaobo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514093501.ply",
+    "cobb_angle": 24.54245461772564,
+    "subject_id": "zhaochenxu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514093644.ply",
+    "cobb_angle": 17.773379355733518,
+    "subject_id": "wangtianxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514093757.ply",
+    "cobb_angle": 13.9776804133598,
+    "subject_id": "wangxinyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514093833.ply",
+    "cobb_angle": 20.944466772409918,
+    "subject_id": "chenyunfan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514093952.ply",
+    "cobb_angle": 47.201457262902,
+    "subject_id": "liuwangjiashuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514094010.ply",
+    "cobb_angle": 29.54257003373864,
+    "subject_id": "huangboyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514094113.ply",
+    "cobb_angle": 45.8811939569892,
+    "subject_id": "fengtianlei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514094207.ply",
+    "cobb_angle": 22.97125652330828,
+    "subject_id": "gaozihao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514094305.ply",
+    "cobb_angle": 29.77823639572308,
+    "subject_id": "chenyikang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514094457.ply",
+    "cobb_angle": 19.28411338959392,
+    "subject_id": "chenzishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514094616.ply",
+    "cobb_angle": 28.46357494874404,
+    "subject_id": "liuyihan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514094743.ply",
+    "cobb_angle": 15.65119474850312,
+    "subject_id": "wangshaoxin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514094859.ply",
+    "cobb_angle": 50.9828793644524,
+    "subject_id": "hujiyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514094939.ply",
+    "cobb_angle": 47.7076399675636,
+    "subject_id": "fenglin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514095005.ply",
+    "cobb_angle": 15.432593837623,
+    "subject_id": "mengyibo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514095133.ply",
+    "cobb_angle": 21.462010491092443,
+    "subject_id": "fuqiyou"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514095200.ply",
+    "cobb_angle": 16.614678306539638,
+    "subject_id": "maxinhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514095317.ply",
+    "cobb_angle": 15.03532842478008,
+    "subject_id": "liyuheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514095454.ply",
+    "cobb_angle": 27.89867470059808,
+    "subject_id": "wangyeshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514095552.ply",
+    "cobb_angle": 20.70662783780908,
+    "subject_id": "wuzejin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514095733.ply",
+    "cobb_angle": 21.17260469050904,
+    "subject_id": "liyihao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514095934.ply",
+    "cobb_angle": 18.53111600565984,
+    "subject_id": "chensiyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514100028.ply",
+    "cobb_angle": 24.49087609871424,
+    "subject_id": "yuhanyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514100338.ply",
+    "cobb_angle": 21.8255694760308,
+    "subject_id": "wangwuchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514100447.ply",
+    "cobb_angle": 46.1350215565036,
+    "subject_id": "wuyue"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514100538.ply",
+    "cobb_angle": 31.54589484172728,
+    "subject_id": "fenghaoran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514100634.ply",
+    "cobb_angle": 46.7837252030768,
+    "subject_id": "wangzishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514100722.ply",
+    "cobb_angle": 54.1853841206876,
+    "subject_id": "wangjiale"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514100859.ply",
+    "cobb_angle": 15.17289622058476,
+    "subject_id": "liufengshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514100916.ply",
+    "cobb_angle": 18.83963333896116,
+    "subject_id": "limingxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514101007.ply",
+    "cobb_angle": 32.64158569915228,
+    "subject_id": "zhaozhiquan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514101208.ply",
+    "cobb_angle": 20.2339293142104,
+    "subject_id": "lujialong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514101318.ply",
+    "cobb_angle": 35.1417814982496,
+    "subject_id": "luoshangwen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514101456.ply",
+    "cobb_angle": 24.62731947911704,
+    "subject_id": "fengyunuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514101642.ply",
+    "cobb_angle": 18.862807224409842,
+    "subject_id": "jinyuhang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514101747.ply",
+    "cobb_angle": 27.915337117862,
+    "subject_id": "jiazhijun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514101844.ply",
+    "cobb_angle": 16.31680847605092,
+    "subject_id": "lihaoran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514101949.ply",
+    "cobb_angle": 25.62042003694424,
+    "subject_id": "panpengxu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514102037.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "shenyongxu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514102254.ply",
+    "cobb_angle": 20.363835386836918,
+    "subject_id": "liujunze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514102347.ply",
+    "cobb_angle": 36.87543502941952,
+    "subject_id": "zhangyufan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514102648.ply",
+    "cobb_angle": 34.5104951729504,
+    "subject_id": "yeyuyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514102845.ply",
+    "cobb_angle": 44.38327917748336,
+    "subject_id": "zhangyuhang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514102902.ply",
+    "cobb_angle": 58.7983392215088,
+    "subject_id": "zhangzihao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514103145.ply",
+    "cobb_angle": 25.50062450813936,
+    "subject_id": "haozhaorui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514103245.ply",
+    "cobb_angle": 36.030785061011045,
+    "subject_id": "yehaozhuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514103425.ply",
+    "cobb_angle": 26.56112592410888,
+    "subject_id": "gaozichao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514103545.ply",
+    "cobb_angle": 15.49863607598708,
+    "subject_id": "liuhaochen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514103651.ply",
+    "cobb_angle": 25.42964988001636,
+    "subject_id": "zhaozhehan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514103727.ply",
+    "cobb_angle": 33.79851941333784,
+    "subject_id": "hanzhengyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514103850.ply",
+    "cobb_angle": 17.88633876977116,
+    "subject_id": "liushengrui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514103939.ply",
+    "cobb_angle": 25.69141082647184,
+    "subject_id": "xiaojingxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514104020.ply",
+    "cobb_angle": 15.58855047550212,
+    "subject_id": "fanxingyan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514104136.ply",
+    "cobb_angle": 18.702604327638,
+    "subject_id": "jijiahao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514104330.ply",
+    "cobb_angle": 15.99451040702132,
+    "subject_id": "wangweimiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514104425.ply",
+    "cobb_angle": 17.304049798779317,
+    "subject_id": "yangjiayu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514104501.ply",
+    "cobb_angle": 23.37709162148652,
+    "subject_id": "duchengze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514104650.ply",
+    "cobb_angle": 28.44469826050508,
+    "subject_id": "wangfuxin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514104758.ply",
+    "cobb_angle": 15.18295391010408,
+    "subject_id": "zhanghaoxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514104848.ply",
+    "cobb_angle": 19.065294386332162,
+    "subject_id": "guojingwen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514104930.ply",
+    "cobb_angle": 18.31982082128812,
+    "subject_id": "dengzerui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514105019.ply",
+    "cobb_angle": 15.1593715800898,
+    "subject_id": "liyucheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514105123.ply",
+    "cobb_angle": 33.46304966093276,
+    "subject_id": "houzishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514105231.ply",
+    "cobb_angle": 29.69609641088972,
+    "subject_id": "zhangyongxin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514105352.ply",
+    "cobb_angle": 55.5279277167752,
+    "subject_id": "wangshaotong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514105439.ply",
+    "cobb_angle": 17.820799568675,
+    "subject_id": "lixiaowei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514105507.ply",
+    "cobb_angle": 20.651938343297438,
+    "subject_id": "yanbo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514105606.ply",
+    "cobb_angle": 15.83464007513056,
+    "subject_id": "tianpeng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514105706.ply",
+    "cobb_angle": 36.71270176542972,
+    "subject_id": "wanghesen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514105824.ply",
+    "cobb_angle": 27.82371634068024,
+    "subject_id": "majiacheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514105923.ply",
+    "cobb_angle": 15.24335939055968,
+    "subject_id": "yangshiyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514110054.ply",
+    "cobb_angle": 28.44254820151264,
+    "subject_id": "xiaoyuchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514110124.ply",
+    "cobb_angle": 22.7742134381564,
+    "subject_id": "yangzijian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514110230.ply",
+    "cobb_angle": 18.9680974112736,
+    "subject_id": "liangluoxi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514110331.ply",
+    "cobb_angle": 16.96032756654984,
+    "subject_id": "liwanghao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514110421.ply",
+    "cobb_angle": 47.1087093896924,
+    "subject_id": "sujing"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514110630.ply",
+    "cobb_angle": 51.6981029559632,
+    "subject_id": "yuhanteng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514111157.ply",
+    "cobb_angle": 20.64255084212396,
+    "subject_id": "chenjiahao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514111258.ply",
+    "cobb_angle": 14.07024200825232,
+    "subject_id": "lvchengshu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514111314.ply",
+    "cobb_angle": 26.91062838624768,
+    "subject_id": "zhangxiangshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514111442.ply",
+    "cobb_angle": 28.94909396687884,
+    "subject_id": "zhoujianghe"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514111530.ply",
+    "cobb_angle": 34.93663683270016,
+    "subject_id": "wuzhengsong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514111649.ply",
+    "cobb_angle": 19.65750131798164,
+    "subject_id": "zhaozilai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514111741.ply",
+    "cobb_angle": 49.5073062092636,
+    "subject_id": "renzekai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514111800.ply",
+    "cobb_angle": 45.38847770678368,
+    "subject_id": "zhanghao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514111934.ply",
+    "cobb_angle": 54.9048969168044,
+    "subject_id": "renzezheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514112009.ply",
+    "cobb_angle": 35.960479904704755,
+    "subject_id": "liuhaoyan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514112146.ply",
+    "cobb_angle": 43.40931253163852,
+    "subject_id": "yangkanyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514112206.ply",
+    "cobb_angle": 26.18161924780888,
+    "subject_id": "gaojinze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514112357.ply",
+    "cobb_angle": 39.8452815514396,
+    "subject_id": "liuzhaoshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514112445.ply",
+    "cobb_angle": 22.17228699722992,
+    "subject_id": "liutianen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514112551.ply",
+    "cobb_angle": 21.05542469138928,
+    "subject_id": "yiinlu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514112600.ply",
+    "cobb_angle": 16.49588669886908,
+    "subject_id": "tangjinxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514112751.ply",
+    "cobb_angle": 18.002656463671002,
+    "subject_id": "furuitao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514112808.ply",
+    "cobb_angle": 44.9627425062392,
+    "subject_id": "xiaoencan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514112948.ply",
+    "cobb_angle": 20.1509573728598,
+    "subject_id": "fangwenbo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514113032.ply",
+    "cobb_angle": 24.17504948415052,
+    "subject_id": "zhangchang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514113104.ply",
+    "cobb_angle": 36.1259293096,
+    "subject_id": "huangjingqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514113221.ply",
+    "cobb_angle": 22.3018251417986,
+    "subject_id": "anyuze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514113312.ply",
+    "cobb_angle": 42.50474106984428,
+    "subject_id": "xuchenrui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514113455.ply",
+    "cobb_angle": 29.49264100325116,
+    "subject_id": "lizixuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514113524.ply",
+    "cobb_angle": 23.99145993377436,
+    "subject_id": "wangzihang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514113718.ply",
+    "cobb_angle": 26.09281474269584,
+    "subject_id": "xinghongyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514113833.ply",
+    "cobb_angle": 17.086965668886798,
+    "subject_id": "wangchenyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514113930.ply",
+    "cobb_angle": 22.536327489112,
+    "subject_id": "zhaotianwei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514145912.ply",
+    "cobb_angle": 34.134417527027196,
+    "subject_id": "liudong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514150022.ply",
+    "cobb_angle": 21.888944912762838,
+    "subject_id": "guozichun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514150117.ply",
+    "cobb_angle": 26.67141819747024,
+    "subject_id": "songxinyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514150247.ply",
+    "cobb_angle": 21.332282509990918,
+    "subject_id": "ruanboyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514150302.ply",
+    "cobb_angle": 33.491131154434285,
+    "subject_id": "fujiayun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514150453.ply",
+    "cobb_angle": 14.29518892149604,
+    "subject_id": "zhangboyan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514150518.ply",
+    "cobb_angle": 23.43310141460712,
+    "subject_id": "chenyuxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514150648.ply",
+    "cobb_angle": 26.8684458092836,
+    "subject_id": "wujinshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514150741.ply",
+    "cobb_angle": 21.68287733702344,
+    "subject_id": "muyifan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514150838.ply",
+    "cobb_angle": 41.04831452015196,
+    "subject_id": "wangsiyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514150949.ply",
+    "cobb_angle": 40.05188278885304,
+    "subject_id": "huhaoze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514151056.ply",
+    "cobb_angle": 18.82168357947556,
+    "subject_id": "shangrongxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514151133.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "shaoyonghao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514151223.ply",
+    "cobb_angle": 18.8550345822234,
+    "subject_id": "yaoxu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514151302.ply",
+    "cobb_angle": 25.7505741057968,
+    "subject_id": "wangjiahui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514151458.ply",
+    "cobb_angle": 29.58902136271476,
+    "subject_id": "zhengjingrui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514151543.ply",
+    "cobb_angle": 26.65912234326424,
+    "subject_id": "wangkaihang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514151628.ply",
+    "cobb_angle": 27.8034241338594,
+    "subject_id": "zhangjunbo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514151703.ply",
+    "cobb_angle": 23.7772267248014,
+    "subject_id": "liuyiduo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514151812.ply",
+    "cobb_angle": 37.803783828140396,
+    "subject_id": "lizinian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514151952.ply",
+    "cobb_angle": 25.10424735464556,
+    "subject_id": "caishengjie"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514152039.ply",
+    "cobb_angle": 22.50499148784576,
+    "subject_id": "xumochen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514152107.ply",
+    "cobb_angle": 28.9784634638504,
+    "subject_id": "zhaowenxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514152235.ply",
+    "cobb_angle": 21.322441348607562,
+    "subject_id": "wangchenlong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514152442.ply",
+    "cobb_angle": 17.90698801246176,
+    "subject_id": "zhangjingran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514152517.ply",
+    "cobb_angle": 35.356605491327684,
+    "subject_id": "liumingxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514152645.ply",
+    "cobb_angle": 55.8444557145948,
+    "subject_id": "ningzibo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514152700.ply",
+    "cobb_angle": 17.14250828238512,
+    "subject_id": "zhangshaohan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514152833.ply",
+    "cobb_angle": 28.31353278200864,
+    "subject_id": "choumobin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514152945.ply",
+    "cobb_angle": 29.02882508715172,
+    "subject_id": "wanghaoze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514153016.ply",
+    "cobb_angle": 29.43856741614544,
+    "subject_id": "duojunru"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514153100.ply",
+    "cobb_angle": 28.9460227860234,
+    "subject_id": "wushiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514153242.ply",
+    "cobb_angle": 20.6173060390906,
+    "subject_id": "wubohan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514153300.ply",
+    "cobb_angle": 14.35797275330736,
+    "subject_id": "liangxiangyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514153445.ply",
+    "cobb_angle": 20.9482866969366,
+    "subject_id": "douqinghao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514153510.ply",
+    "cobb_angle": 23.99580953550764,
+    "subject_id": "wangchenze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514153617.ply",
+    "cobb_angle": 18.76911526137064,
+    "subject_id": "daizijia"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514153729.ply",
+    "cobb_angle": 26.87821775383108,
+    "subject_id": "litong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514153814.ply",
+    "cobb_angle": 42.08014588740032,
+    "subject_id": "fanboxu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514153918.ply",
+    "cobb_angle": 19.49568845838892,
+    "subject_id": "liugaoxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514154006.ply",
+    "cobb_angle": 23.50700903560224,
+    "subject_id": "huayuzhe"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514154135.ply",
+    "cobb_angle": 16.29076078196056,
+    "subject_id": "guojiachen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514154236.ply",
+    "cobb_angle": 29.1794847015354,
+    "subject_id": "sunhaoyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514154346.ply",
+    "cobb_angle": 25.24795415037852,
+    "subject_id": "zhaojialei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514154402.ply",
+    "cobb_angle": 49.578372190446,
+    "subject_id": "hanshunyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514154538.ply",
+    "cobb_angle": 40.19701010389344,
+    "subject_id": "lizekun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514154653.ply",
+    "cobb_angle": 18.13097874435952,
+    "subject_id": "zhengyixun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514154709.ply",
+    "cobb_angle": 19.6731557075512,
+    "subject_id": "zhaoxinqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514154845.ply",
+    "cobb_angle": 27.94560397871376,
+    "subject_id": "makaibo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514154933.ply",
+    "cobb_angle": 19.12771358004408,
+    "subject_id": "wanghaomiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514155048.ply",
+    "cobb_angle": 24.77900343257412,
+    "subject_id": "suzihang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514155110.ply",
+    "cobb_angle": 22.30986670658348,
+    "subject_id": "wanggjiajun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514155219.ply",
+    "cobb_angle": 19.45897942377436,
+    "subject_id": "wangziqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514155328.ply",
+    "cobb_angle": 16.508220919761563,
+    "subject_id": "fanzexuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514155411.ply",
+    "cobb_angle": 20.52541361877704,
+    "subject_id": "xieyubo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514155522.ply",
+    "cobb_angle": 25.9946660186176,
+    "subject_id": "lijiaao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514155602.ply",
+    "cobb_angle": 15.01641788969744,
+    "subject_id": "tiansikuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514155823.ply",
+    "cobb_angle": 21.10971268415848,
+    "subject_id": "chaipeiyan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514155909.ply",
+    "cobb_angle": 15.2308118315688,
+    "subject_id": "zhangwangjiayi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514160000.ply",
+    "cobb_angle": 18.53729326796384,
+    "subject_id": "zhangkaichn"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514160117.ply",
+    "cobb_angle": 18.57079771954224,
+    "subject_id": "wangzishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514160245.ply",
+    "cobb_angle": 17.68501665271532,
+    "subject_id": "fenghaoen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514160333.ply",
+    "cobb_angle": 39.35200210592872,
+    "subject_id": "lvzhengfeg"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514160459.ply",
+    "cobb_angle": 26.1372398314118,
+    "subject_id": "zhangzilong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514160521.ply",
+    "cobb_angle": 21.239875827245122,
+    "subject_id": "lihongchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514160600.ply",
+    "cobb_angle": 24.15141655432108,
+    "subject_id": "jiayuze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514160743.ply",
+    "cobb_angle": 23.3276184843518,
+    "subject_id": "shiyeze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514160822.ply",
+    "cobb_angle": 27.85203575244532,
+    "subject_id": "tianjiaxin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514160933.ply",
+    "cobb_angle": 27.53796879212188,
+    "subject_id": "yuanyuchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514161012.ply",
+    "cobb_angle": 19.2676191251216,
+    "subject_id": "xiaochengjun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514161135.ply",
+    "cobb_angle": 17.91426192710572,
+    "subject_id": "liujunjie"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514161224.ply",
+    "cobb_angle": 17.9297636828782,
+    "subject_id": "zhangsishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514161317.ply",
+    "cobb_angle": 20.84793490598128,
+    "subject_id": "duhsouhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514161400.ply",
+    "cobb_angle": 16.15321211822984,
+    "subject_id": "qianzhe"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514161555.ply",
+    "cobb_angle": 22.02318199081644,
+    "subject_id": "anyuanzhe"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514161614.ply",
+    "cobb_angle": 25.8537686662866,
+    "subject_id": "wangjiangkui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514161723.ply",
+    "cobb_angle": 26.9649455740858,
+    "subject_id": "xierui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514161814.ply",
+    "cobb_angle": 14.5868535733534,
+    "subject_id": "chuhaoxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514161933.ply",
+    "cobb_angle": 16.01223665401832,
+    "subject_id": "lihangzhou"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514162139.ply",
+    "cobb_angle": 13.95226325730348,
+    "subject_id": "jimengyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514162254.ply",
+    "cobb_angle": 15.61031827320596,
+    "subject_id": "yanghaosi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514162317.ply",
+    "cobb_angle": 24.53065217421076,
+    "subject_id": "gemingyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514162422.ply",
+    "cobb_angle": 28.99947973988724,
+    "subject_id": "lizhengze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514162543.ply",
+    "cobb_angle": 17.32670841175112,
+    "subject_id": "zhangze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514162601.ply",
+    "cobb_angle": 20.40798234088468,
+    "subject_id": "xuhaibin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514162723.ply",
+    "cobb_angle": 19.997884359617,
+    "subject_id": "daichengsi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514162857.ply",
+    "cobb_angle": 27.6816585882708,
+    "subject_id": "gaohaorui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514162943.ply",
+    "cobb_angle": 19.22461063463932,
+    "subject_id": "haoyuxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514163056.ply",
+    "cobb_angle": 21.17421022146656,
+    "subject_id": "xuhaosen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514163121.ply",
+    "cobb_angle": 21.28403069727404,
+    "subject_id": "liujiahang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514163254.ply",
+    "cobb_angle": 15.91265604160088,
+    "subject_id": "yaozelin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514163337.ply",
+    "cobb_angle": 21.77631623368132,
+    "subject_id": "qiaoyihan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514163441.ply",
+    "cobb_angle": 29.71356585525184,
+    "subject_id": "lizeyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514163517.ply",
+    "cobb_angle": 35.04004464138792,
+    "subject_id": "liuyankai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514163659.ply",
+    "cobb_angle": 23.98065952885964,
+    "subject_id": "wangshiyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514163756.ply",
+    "cobb_angle": 18.35477401513252,
+    "subject_id": "lixuda"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514163850.ply",
+    "cobb_angle": 20.06427594151124,
+    "subject_id": "wagzixiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514163956.ply",
+    "cobb_angle": 20.852316035511002,
+    "subject_id": "wangziyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514164014.ply",
+    "cobb_angle": 40.76266027141108,
+    "subject_id": "zhangyuxi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514164105.ply",
+    "cobb_angle": 14.28066529754596,
+    "subject_id": "chenrui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514164239.ply",
+    "cobb_angle": 15.24103888394796,
+    "subject_id": "hongweihao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514164324.ply",
+    "cobb_angle": 27.62596316592052,
+    "subject_id": "cuibotai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514164409.ply",
+    "cobb_angle": 25.7888236007246,
+    "subject_id": "gaodinghao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514164527.ply",
+    "cobb_angle": 28.2393562219492,
+    "subject_id": "wujiaze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514164621.ply",
+    "cobb_angle": 14.79791586614532,
+    "subject_id": "yankewen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514164705.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "bianpengxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514164833.ply",
+    "cobb_angle": 22.160980215968,
+    "subject_id": "yangjiayi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514165007.ply",
+    "cobb_angle": 14.39590832236736,
+    "subject_id": "fenghaoxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514165104.ply",
+    "cobb_angle": 28.0484915944344,
+    "subject_id": "liuyushuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514165244.ply",
+    "cobb_angle": 24.03832827632896,
+    "subject_id": "zhouziyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514165300.ply",
+    "cobb_angle": 21.603429458215437,
+    "subject_id": "jijiahang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514165441.ply",
+    "cobb_angle": 26.86300936067744,
+    "subject_id": "liuzizhe"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514165526.ply",
+    "cobb_angle": 19.58003264559676,
+    "subject_id": "xingbozhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514165648.ply",
+    "cobb_angle": 17.84665518062156,
+    "subject_id": "gaoaosen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514165727.ply",
+    "cobb_angle": 14.70102293038864,
+    "subject_id": "fujiahao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514165853.ply",
+    "cobb_angle": 25.58647512877908,
+    "subject_id": "zhangjiawei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514165955.ply",
+    "cobb_angle": 18.49322811557504,
+    "subject_id": "gaoyicheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514170057.ply",
+    "cobb_angle": 19.602153133285682,
+    "subject_id": "jiaoyiqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514170118.ply",
+    "cobb_angle": 24.85800675908824,
+    "subject_id": "wangzhenchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514170219.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "shimengxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514170319.ply",
+    "cobb_angle": 19.36352719283924,
+    "subject_id": "wangyize"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514170400.ply",
+    "cobb_angle": 19.202123500781802,
+    "subject_id": "xutianshuai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514170526.ply",
+    "cobb_angle": 17.64364806131784,
+    "subject_id": "wangzibo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514170633.ply",
+    "cobb_angle": 29.39049767990112,
+    "subject_id": "lijunhan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514170722.ply",
+    "cobb_angle": 16.32677107580316,
+    "subject_id": "yaojiajun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514170834.ply",
+    "cobb_angle": 29.75544492730256,
+    "subject_id": "zhoujingyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514170924.ply",
+    "cobb_angle": 19.18727519018156,
+    "subject_id": "zhaoboxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514171049.ply",
+    "cobb_angle": 23.8597461758552,
+    "subject_id": "wangxinyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514171129.ply",
+    "cobb_angle": 27.53960789842512,
+    "subject_id": "wangluosen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514171229.ply",
+    "cobb_angle": 28.99171948085844,
+    "subject_id": "xinzixuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514171345.ply",
+    "cobb_angle": 27.14487883196716,
+    "subject_id": "wangrui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514171439.ply",
+    "cobb_angle": 39.94224541913172,
+    "subject_id": "liuhaochen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514171554.ply",
+    "cobb_angle": 21.61855331992852,
+    "subject_id": "pankuiyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514171643.ply",
+    "cobb_angle": 20.74714573970836,
+    "subject_id": "liumingxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514171700.ply",
+    "cobb_angle": 14.96021206313936,
+    "subject_id": "liuzicheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514171826.ply",
+    "cobb_angle": 43.87407986706808,
+    "subject_id": "wangruize"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514171934.ply",
+    "cobb_angle": 16.29582682022168,
+    "subject_id": "cuizeyou"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514172005.ply",
+    "cobb_angle": 23.28922846465868,
+    "subject_id": "xiejiahang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514172157.ply",
+    "cobb_angle": 18.071795870817922,
+    "subject_id": "chusongyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514172218.ply",
+    "cobb_angle": 18.66525235319356,
+    "subject_id": "hansongze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514172332.ply",
+    "cobb_angle": 29.27441742071696,
+    "subject_id": "Info"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514172433.ply",
+    "cobb_angle": 29.02226119428476,
+    "subject_id": "suijiuchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515082854.ply",
+    "cobb_angle": 23.6637657882238,
+    "subject_id": "gaojiacheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515083152.ply",
+    "cobb_angle": 24.14375399402296,
+    "subject_id": "liuyuxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515083206.ply",
+    "cobb_angle": 16.560285246298598,
+    "subject_id": "gaochenxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515083339.ply",
+    "cobb_angle": 22.04985893417664,
+    "subject_id": "liuyishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515083425.ply",
+    "cobb_angle": 17.46814878875924,
+    "subject_id": "zhangxiyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515083638.ply",
+    "cobb_angle": 59.3763198540384,
+    "subject_id": "dongmingxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515083820.ply",
+    "cobb_angle": 20.81956110341344,
+    "subject_id": "tiansiyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515083937.ply",
+    "cobb_angle": 21.6328670351864,
+    "subject_id": "zhangjiahao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515084058.ply",
+    "cobb_angle": 27.777414310329,
+    "subject_id": "shangxuanchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515084145.ply",
+    "cobb_angle": 24.96269283745492,
+    "subject_id": "zhangzhenshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515084232.ply",
+    "cobb_angle": 32.103404547721595,
+    "subject_id": "fengyitong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515084337.ply",
+    "cobb_angle": 16.55816941491064,
+    "subject_id": "zhangxiuyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515084409.ply",
+    "cobb_angle": 16.3866960595212,
+    "subject_id": "shizixian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515084623.ply",
+    "cobb_angle": 27.0249285084168,
+    "subject_id": "yuyuehan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515084718.ply",
+    "cobb_angle": 18.93120010479288,
+    "subject_id": "liuyihang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515084806.ply",
+    "cobb_angle": 19.749672147912563,
+    "subject_id": "songliangyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515084914.ply",
+    "cobb_angle": 22.85400773775948,
+    "subject_id": "liudingshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515085130.ply",
+    "cobb_angle": 14.82212153324584,
+    "subject_id": "xuhaoran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515085327.ply",
+    "cobb_angle": 24.91786555877956,
+    "subject_id": "gongshengxun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515085447.ply",
+    "cobb_angle": 22.06387705842104,
+    "subject_id": "duzhengze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515085533.ply",
+    "cobb_angle": 22.98417961044844,
+    "subject_id": "zhangkaishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515085625.ply",
+    "cobb_angle": 26.39591686085828,
+    "subject_id": "zangtianhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515085714.ply",
+    "cobb_angle": 22.6492623898536,
+    "subject_id": "liuyuchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515085817.ply",
+    "cobb_angle": 38.37752535141384,
+    "subject_id": "hehaoze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515090023.ply",
+    "cobb_angle": 14.07268773009308,
+    "subject_id": "dusixuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515090141.ply",
+    "cobb_angle": 22.20525795314612,
+    "subject_id": "dongqian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515090228.ply",
+    "cobb_angle": 45.9488312385976,
+    "subject_id": "zhangchaoyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515090448.ply",
+    "cobb_angle": 22.6420494064638,
+    "subject_id": "maxinxiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515090551.ply",
+    "cobb_angle": 17.8833102645962,
+    "subject_id": "wangzongkai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515090630.ply",
+    "cobb_angle": 20.53406404635896,
+    "subject_id": "chenzekai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515090712.ply",
+    "cobb_angle": 26.55224556785536,
+    "subject_id": "xuehan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515090836.ply",
+    "cobb_angle": 17.47029224447624,
+    "subject_id": "zhengyusen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515090924.ply",
+    "cobb_angle": 28.51944696822444,
+    "subject_id": "zhangjiesen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515091030.ply",
+    "cobb_angle": 24.5859980230972,
+    "subject_id": "lishujia"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515091224.ply",
+    "cobb_angle": 24.97065351423204,
+    "subject_id": "yangzixu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515091324.ply",
+    "cobb_angle": 23.37007786765204,
+    "subject_id": "zhaojiaying"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515091428.ply",
+    "cobb_angle": 59.5422740991128,
+    "subject_id": "tianxubo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515091633.ply",
+    "cobb_angle": 26.699277209096,
+    "subject_id": "liweiyan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515091819.ply",
+    "cobb_angle": 26.26598108689276,
+    "subject_id": "zhangjianing"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515091900.ply",
+    "cobb_angle": 15.27437812660772,
+    "subject_id": "gaoxing"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515092000.ply",
+    "cobb_angle": 52.5350190001312,
+    "subject_id": "qinmuyyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515092110.ply",
+    "cobb_angle": 30.550950352076,
+    "subject_id": "wangyuxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515092237.ply",
+    "cobb_angle": 25.44562162519056,
+    "subject_id": "wangruixiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515092421.ply",
+    "cobb_angle": 20.62400741019604,
+    "subject_id": "wangzixu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515092558.ply",
+    "cobb_angle": 14.1176368792066,
+    "subject_id": "kexinhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515092615.ply",
+    "cobb_angle": 17.60540738929124,
+    "subject_id": "wanghetian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515092700.ply",
+    "cobb_angle": 20.01394233852796,
+    "subject_id": "tangwennuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515092839.ply",
+    "cobb_angle": 42.87259796056936,
+    "subject_id": "lijiawang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515092906.ply",
+    "cobb_angle": 30.69431480132228,
+    "subject_id": "fanyuchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515093040.ply",
+    "cobb_angle": 22.57838519821408,
+    "subject_id": "shichengrui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515093103.ply",
+    "cobb_angle": 21.87987861813228,
+    "subject_id": "taojunsong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515093225.ply",
+    "cobb_angle": 29.0384624849434,
+    "subject_id": "zhaozirui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515093333.ply",
+    "cobb_angle": 15.24770023562228,
+    "subject_id": "songruizhe"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515093444.ply",
+    "cobb_angle": 28.70889359197296,
+    "subject_id": "liuyuze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515093513.ply",
+    "cobb_angle": 14.62031766473216,
+    "subject_id": "gaoleyan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515093625.ply",
+    "cobb_angle": 20.699248186075,
+    "subject_id": "xuzhanhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515093711.ply",
+    "cobb_angle": 36.4986888281272,
+    "subject_id": "gongsici"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515093824.ply",
+    "cobb_angle": 24.43163330560352,
+    "subject_id": "liujinyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515093920.ply",
+    "cobb_angle": 29.49079406116592,
+    "subject_id": "xiuziqian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515094028.ply",
+    "cobb_angle": 27.07520882119064,
+    "subject_id": "huangkairui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515094149.ply",
+    "cobb_angle": 25.537277397143,
+    "subject_id": "yuanqifan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515094257.ply",
+    "cobb_angle": 14.38281586292952,
+    "subject_id": "wangzhengxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515094321.ply",
+    "cobb_angle": 24.36730325975464,
+    "subject_id": "lihouchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515094418.ply",
+    "cobb_angle": 25.01462221240556,
+    "subject_id": "songjingyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515094547.ply",
+    "cobb_angle": 14.02825861131904,
+    "subject_id": "lizixuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515094629.ply",
+    "cobb_angle": 16.28701738292612,
+    "subject_id": "zhengyitian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515151756.ply",
+    "cobb_angle": 19.60470713907296,
+    "subject_id": "chenhebo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515151813.ply",
+    "cobb_angle": 14.1489756782798,
+    "subject_id": "gaoyikuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515151932.ply",
+    "cobb_angle": 24.19115999090572,
+    "subject_id": "zhangyushuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515152047.ply",
+    "cobb_angle": 47.2629962821104,
+    "subject_id": "xiaqiaowei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515152105.ply",
+    "cobb_angle": 27.72910631589772,
+    "subject_id": "zhaohongliang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515152258.ply",
+    "cobb_angle": 20.6119394747408,
+    "subject_id": "zhaotong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515152323.ply",
+    "cobb_angle": 18.8085784532298,
+    "subject_id": "zhangxiaoran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515152428.ply",
+    "cobb_angle": 27.61500684207332,
+    "subject_id": "gaoshizhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515152553.ply",
+    "cobb_angle": 28.171848291103,
+    "subject_id": "liuxubo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515152608.ply",
+    "cobb_angle": 17.96753648933492,
+    "subject_id": "xiangxuyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515152759.ply",
+    "cobb_angle": 25.2225389791296,
+    "subject_id": "guozhaosen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515152813.ply",
+    "cobb_angle": 19.39204366754808,
+    "subject_id": "gongyishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515152902.ply",
+    "cobb_angle": 24.16088779362896,
+    "subject_id": "chenyuanbo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515153000.ply",
+    "cobb_angle": 28.76341503402788,
+    "subject_id": "lijunyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515153100.ply",
+    "cobb_angle": 29.40916020410128,
+    "subject_id": "liujincheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515153343.ply",
+    "cobb_angle": 25.92486796633712,
+    "subject_id": "zhangzhaopeng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515153517.ply",
+    "cobb_angle": 15.8642890855244,
+    "subject_id": "miaowenbo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515153658.ply",
+    "cobb_angle": 19.72081495196868,
+    "subject_id": "liuzhenxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515153700.ply",
+    "cobb_angle": 29.19613764750856,
+    "subject_id": "wangsihan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515153800.ply",
+    "cobb_angle": 25.8000656149006,
+    "subject_id": "huanghaoran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515153904.ply",
+    "cobb_angle": 19.3265108505334,
+    "subject_id": "wangrongxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515154154.ply",
+    "cobb_angle": 18.73229250311048,
+    "subject_id": "wanghaoyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515154231.ply",
+    "cobb_angle": 21.18949940892772,
+    "subject_id": "zhangxuanqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515154346.ply",
+    "cobb_angle": 28.7510034246556,
+    "subject_id": "liuyuze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515154442.ply",
+    "cobb_angle": 26.13604543935032,
+    "subject_id": "zhaoyihang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515154525.ply",
+    "cobb_angle": 18.124116617889122,
+    "subject_id": "ouyangzihan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515154609.ply",
+    "cobb_angle": 43.392186517932,
+    "subject_id": "chenzhexi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515154704.ply",
+    "cobb_angle": 22.24614615379244,
+    "subject_id": "zhaodongzheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515154857.ply",
+    "cobb_angle": 18.89708689828028,
+    "subject_id": "hanyubo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515155000.ply",
+    "cobb_angle": 16.6549263820988,
+    "subject_id": "wuhaoran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515155125.ply",
+    "cobb_angle": 24.79014616529736,
+    "subject_id": "guanzibo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515155217.ply",
+    "cobb_angle": 14.17720064908836,
+    "subject_id": "songzhuoen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515155351.ply",
+    "cobb_angle": 26.56808528585188,
+    "subject_id": "zhangrunze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515155432.ply",
+    "cobb_angle": 25.09839645563356,
+    "subject_id": "lisichao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515155511.ply",
+    "cobb_angle": 15.0385995520202,
+    "subject_id": "weihao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515155636.ply",
+    "cobb_angle": 15.70735818831748,
+    "subject_id": "liuziyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515155735.ply",
+    "cobb_angle": 21.1966462720106,
+    "subject_id": "chengshiqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515155821.ply",
+    "cobb_angle": 26.31728072857912,
+    "subject_id": "heruiping"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515155906.ply",
+    "cobb_angle": 18.068030888803563,
+    "subject_id": "wangzikang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515160022.ply",
+    "cobb_angle": 24.08466791790352,
+    "subject_id": "zhengzixiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515160157.ply",
+    "cobb_angle": 26.352530752123,
+    "subject_id": "lize"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515160217.ply",
+    "cobb_angle": 45.44640283317428,
+    "subject_id": "libohan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515160427.ply",
+    "cobb_angle": 25.53203427189728,
+    "subject_id": "jiayunxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515160500.ply",
+    "cobb_angle": 26.71527234826936,
+    "subject_id": "yangyuzhen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515160628.ply",
+    "cobb_angle": 27.2842104767496,
+    "subject_id": "zhaozihao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515160715.ply",
+    "cobb_angle": 15.5423989094136,
+    "subject_id": "wangziwu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515160800.ply",
+    "cobb_angle": 17.52795477024288,
+    "subject_id": "songqiushuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515160946.ply",
+    "cobb_angle": 22.53064798876612,
+    "subject_id": "wangshengrui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515161012.ply",
+    "cobb_angle": 23.532094679426,
+    "subject_id": "dongzihao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515161122.ply",
+    "cobb_angle": 21.2287857814024,
+    "subject_id": "chenjiahao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515161237.ply",
+    "cobb_angle": 14.25037788691876,
+    "subject_id": "mehxiangshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515161347.ply",
+    "cobb_angle": 15.5416622206992,
+    "subject_id": "jinhaoyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515161435.ply",
+    "cobb_angle": 37.5471053968676,
+    "subject_id": "wangfanyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515161627.ply",
+    "cobb_angle": 14.53884719589424,
+    "subject_id": "guohaoyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515161710.ply",
+    "cobb_angle": 26.66947726647448,
+    "subject_id": "zhanghanyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515161857.ply",
+    "cobb_angle": 23.76413240897816,
+    "subject_id": "zhangjiayang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515161959.ply",
+    "cobb_angle": 20.70232717606368,
+    "subject_id": "tongmingyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515162241.ply",
+    "cobb_angle": 16.883808506675322,
+    "subject_id": "liuzimo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515162334.ply",
+    "cobb_angle": 23.22458472799012,
+    "subject_id": "zhanggaobo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515162454.ply",
+    "cobb_angle": 22.59118370029128,
+    "subject_id": "wangruida"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515162531.ply",
+    "cobb_angle": 27.3749717773078,
+    "subject_id": "zhangchengmiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515162639.ply",
+    "cobb_angle": 16.85947861603384,
+    "subject_id": "liyuxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515162704.ply",
+    "cobb_angle": 16.3333546892868,
+    "subject_id": "liuzhihang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515162823.ply",
+    "cobb_angle": 22.08211790608684,
+    "subject_id": "yanhaoyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515162921.ply",
+    "cobb_angle": 20.95009306278132,
+    "subject_id": "guanziyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515163023.ply",
+    "cobb_angle": 23.11078387680412,
+    "subject_id": "xuejiabao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515163126.ply",
+    "cobb_angle": 16.1003361585996,
+    "subject_id": "xiahaojie"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515163259.ply",
+    "cobb_angle": 23.69929553950776,
+    "subject_id": "yutazhen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515163319.ply",
+    "cobb_angle": 22.62081405877976,
+    "subject_id": "guohaoran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515163400.ply",
+    "cobb_angle": 22.59408014857276,
+    "subject_id": "lipengqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515163552.ply",
+    "cobb_angle": 22.5044592451648,
+    "subject_id": "lizhangxiaotian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515163651.ply",
+    "cobb_angle": 27.96131569443896,
+    "subject_id": "jiangzhuozhuang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515163759.ply",
+    "cobb_angle": 23.39057671646252,
+    "subject_id": "lukuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515163814.ply",
+    "cobb_angle": 19.85750079472988,
+    "subject_id": "haoshuai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515163922.ply",
+    "cobb_angle": 19.0501441771336,
+    "subject_id": "wangkaixuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515164031.ply",
+    "cobb_angle": 15.53138961431892,
+    "subject_id": "liuziheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515164149.ply",
+    "cobb_angle": 24.72173776197408,
+    "subject_id": "lvkunze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515164219.ply",
+    "cobb_angle": 24.81224575318932,
+    "subject_id": "weiwenxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515164355.ply",
+    "cobb_angle": 23.07293091293504,
+    "subject_id": "chengsiming"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515164446.ply",
+    "cobb_angle": 14.16588627455936,
+    "subject_id": "lizhaoxu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515164512.ply",
+    "cobb_angle": 16.02855445186532,
+    "subject_id": "lichundong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515164617.ply",
+    "cobb_angle": 18.34395216809596,
+    "subject_id": "guoyifan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515164741.ply",
+    "cobb_angle": 19.8514877164926,
+    "subject_id": "zhangzijun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515164800.ply",
+    "cobb_angle": 17.40281586523684,
+    "subject_id": "zhaoyusen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515164949.ply",
+    "cobb_angle": 14.9403887339768,
+    "subject_id": "wangyichen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515165034.ply",
+    "cobb_angle": 20.51932162769272,
+    "subject_id": "wangluoxi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515165147.ply",
+    "cobb_angle": 22.61351831485104,
+    "subject_id": "zhangbojie"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515165203.ply",
+    "cobb_angle": 15.16648391485416,
+    "subject_id": "zhouzekai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515165342.ply",
+    "cobb_angle": 17.02415603034232,
+    "subject_id": "sunzhanhai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515165448.ply",
+    "cobb_angle": 28.26473676874024,
+    "subject_id": "zhangwangjiaming"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515165503.ply",
+    "cobb_angle": 15.43916811061692,
+    "subject_id": "xugaoyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515165605.ply",
+    "cobb_angle": 23.8019205729232,
+    "subject_id": "hexingyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515165757.ply",
+    "cobb_angle": 26.11500047926312,
+    "subject_id": "wangjinyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515165845.ply",
+    "cobb_angle": 17.58291024994916,
+    "subject_id": "longshiwei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515170550.ply",
+    "cobb_angle": 27.1834064839792,
+    "subject_id": "zhangzhaobin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515170657.ply",
+    "cobb_angle": 17.39293709590016,
+    "subject_id": "miaoyatao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515170850.ply",
+    "cobb_angle": 23.28002213057592,
+    "subject_id": "caohongxu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515170905.ply",
+    "cobb_angle": 27.37065228470208,
+    "subject_id": "zhangxirui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515171042.ply",
+    "cobb_angle": 17.322828734232722,
+    "subject_id": "fenglinhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515171106.ply",
+    "cobb_angle": 16.41262986439272,
+    "subject_id": "wangyichen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515171222.ply",
+    "cobb_angle": 29.79579234753896,
+    "subject_id": "wujiaiq"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515171348.ply",
+    "cobb_angle": 23.14958305700228,
+    "subject_id": "wangziyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515171421.ply",
+    "cobb_angle": 19.649748799723803,
+    "subject_id": "xuxingyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515171537.ply",
+    "cobb_angle": 29.30856321414708,
+    "subject_id": "liuzibo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515171616.ply",
+    "cobb_angle": 27.4895977803246,
+    "subject_id": "pengzihan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515171711.ply",
+    "cobb_angle": 28.37077118491812,
+    "subject_id": "caoweida"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515171806.ply",
+    "cobb_angle": 22.65004334767576,
+    "subject_id": "yanzihao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515171902.ply",
+    "cobb_angle": 24.800534493282,
+    "subject_id": "kangchenjia"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515172055.ply",
+    "cobb_angle": 18.92830270687284,
+    "subject_id": "caojiayi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515172120.ply",
+    "cobb_angle": 38.51665828746896,
+    "subject_id": "zhangshaozhuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515172203.ply",
+    "cobb_angle": 25.0242532136086,
+    "subject_id": "wanghaobo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515172346.ply",
+    "cobb_angle": 26.4386775470484,
+    "subject_id": "zhaoshenglang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515172407.ply",
+    "cobb_angle": 24.13921498027688,
+    "subject_id": "dubowen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515172548.ply",
+    "cobb_angle": 27.9757734089966,
+    "subject_id": "wanghelin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515172628.ply",
+    "cobb_angle": 25.52062509658112,
+    "subject_id": "yexinde"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515172745.ply",
+    "cobb_angle": 23.7128838743024,
+    "subject_id": "jiajunkai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515172800.ply",
+    "cobb_angle": 20.668717334674398,
+    "subject_id": "zhushuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515172908.ply",
+    "cobb_angle": 22.57508805041624,
+    "subject_id": "dujunqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516082150.ply",
+    "cobb_angle": 23.0288869120168,
+    "subject_id": "changyien"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516082206.ply",
+    "cobb_angle": 23.27720830886544,
+    "subject_id": "zhangyushai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516082341.ply",
+    "cobb_angle": 16.99093944463352,
+    "subject_id": "zhangyuze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516082445.ply",
+    "cobb_angle": 15.87471177948136,
+    "subject_id": "liuxinkai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516082532.ply",
+    "cobb_angle": 34.240062160231716,
+    "subject_id": "chenguanyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516082656.ply",
+    "cobb_angle": 19.554126616173278,
+    "subject_id": "liupengjin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516082715.ply",
+    "cobb_angle": 19.71972654897592,
+    "subject_id": "niuyuteng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516082800.ply",
+    "cobb_angle": 17.02809484646444,
+    "subject_id": "niubinyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516082924.ply",
+    "cobb_angle": 28.72752523022076,
+    "subject_id": "liuzixiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516083001.ply",
+    "cobb_angle": 24.77958503196464,
+    "subject_id": "zhaoshikai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516083147.ply",
+    "cobb_angle": 20.1372873606944,
+    "subject_id": "jialiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516083210.ply",
+    "cobb_angle": 23.4106234017,
+    "subject_id": "luyuhan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516083423.ply",
+    "cobb_angle": 25.89639530243916,
+    "subject_id": "liangfeiyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516083550.ply",
+    "cobb_angle": 14.48500719564388,
+    "subject_id": "maxiaohui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516083633.ply",
+    "cobb_angle": 26.80645774985888,
+    "subject_id": "chenyaibin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516083727.ply",
+    "cobb_angle": 17.90464719949732,
+    "subject_id": "dongchenyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516083859.ply",
+    "cobb_angle": 51.8075410689608,
+    "subject_id": "wangmiaoshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516083922.ply",
+    "cobb_angle": 28.26170128188376,
+    "subject_id": "zhangwenshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516084035.ply",
+    "cobb_angle": 53.5418813401816,
+    "subject_id": "mengjiahui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516084129.ply",
+    "cobb_angle": 21.803934016769,
+    "subject_id": "zhangziyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516084253.ply",
+    "cobb_angle": 14.75661846653308,
+    "subject_id": "mengxichen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516084330.ply",
+    "cobb_angle": 29.41979378093936,
+    "subject_id": "xubo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516084400.ply",
+    "cobb_angle": 19.79735193061752,
+    "subject_id": "zhenganrui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516084527.ply",
+    "cobb_angle": 21.462102546197443,
+    "subject_id": "tanghaiyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516084643.ply",
+    "cobb_angle": 28.9330588037376,
+    "subject_id": "lixiongfna"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516084701.ply",
+    "cobb_angle": 46.3741935055924,
+    "subject_id": "gaoshengwang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516084802.ply",
+    "cobb_angle": 15.00443242454024,
+    "subject_id": "mengxianle"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516084911.ply",
+    "cobb_angle": 14.6604487709008,
+    "subject_id": "jibowen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516085037.ply",
+    "cobb_angle": 43.79354274613696,
+    "subject_id": "zhangyunze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516085108.ply",
+    "cobb_angle": 28.26459824593524,
+    "subject_id": "zhaozeyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516085239.ply",
+    "cobb_angle": 50.5841344098776,
+    "subject_id": "tianzhenxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516085309.ply",
+    "cobb_angle": 24.34426978217572,
+    "subject_id": "fanzihao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516085414.ply",
+    "cobb_angle": 14.2623438111948,
+    "subject_id": "liuhanze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516085529.ply",
+    "cobb_angle": 16.607164218619317,
+    "subject_id": "dongbin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516085636.ply",
+    "cobb_angle": 24.1361728033062,
+    "subject_id": "liuxuanqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516085732.ply",
+    "cobb_angle": 28.41475597414072,
+    "subject_id": "xuminghao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516085818.ply",
+    "cobb_angle": 20.66935510209872,
+    "subject_id": "dongchengbo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516085901.ply",
+    "cobb_angle": 25.32264095452724,
+    "subject_id": "bohaixu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516090023.ply",
+    "cobb_angle": 28.12636849636088,
+    "subject_id": "zhanghaoze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516090119.ply",
+    "cobb_angle": 18.60415741808312,
+    "subject_id": "liuyuze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516090240.ply",
+    "cobb_angle": 26.92871955870252,
+    "subject_id": "cuijiaeui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516090333.ply",
+    "cobb_angle": 28.10717279048016,
+    "subject_id": "liang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516090416.ply",
+    "cobb_angle": 29.52366745106568,
+    "subject_id": "liuzhanhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516090537.ply",
+    "cobb_angle": 17.0644187761404,
+    "subject_id": "jinjiaxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516090641.ply",
+    "cobb_angle": 28.69660497450172,
+    "subject_id": "liubo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516090747.ply",
+    "cobb_angle": 19.63145587522952,
+    "subject_id": "zhaoziqian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516090832.ply",
+    "cobb_angle": 15.4854024328188,
+    "subject_id": "gaohaosen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516090945.ply",
+    "cobb_angle": 24.02707364422672,
+    "subject_id": "lijiawang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516091028.ply",
+    "cobb_angle": 23.65655969095468,
+    "subject_id": "wuchengyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516091105.ply",
+    "cobb_angle": 17.19706357228948,
+    "subject_id": "shitianrun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516091257.ply",
+    "cobb_angle": 39.80977768647388,
+    "subject_id": "zhangfenglin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516091447.ply",
+    "cobb_angle": 21.318281739759122,
+    "subject_id": "wupengshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516091533.ply",
+    "cobb_angle": 20.08188349808392,
+    "subject_id": "hanhaoyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516091643.ply",
+    "cobb_angle": 21.11228068917096,
+    "subject_id": "liangyuhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516091724.ply",
+    "cobb_angle": 17.95386906319224,
+    "subject_id": "zhangchunaho"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516091823.ply",
+    "cobb_angle": 32.937817599346005,
+    "subject_id": "liuzhen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516091922.ply",
+    "cobb_angle": 20.682870402183163,
+    "subject_id": "tianhaozhen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516092057.ply",
+    "cobb_angle": 17.76247633611076,
+    "subject_id": "wangyanshui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516092140.ply",
+    "cobb_angle": 26.10552011426096,
+    "subject_id": "liangtianyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516092205.ply",
+    "cobb_angle": 29.08421014963832,
+    "subject_id": "haozida"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516092315.ply",
+    "cobb_angle": 22.0001727458138,
+    "subject_id": "songziyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516092424.ply",
+    "cobb_angle": 24.67725335196956,
+    "subject_id": "zhangyinze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516092550.ply",
+    "cobb_angle": 19.33680496363488,
+    "subject_id": "zhangjingbin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516092617.ply",
+    "cobb_angle": 28.04796632439848,
+    "subject_id": "zhangzihe"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516092812.ply",
+    "cobb_angle": 14.62084503846588,
+    "subject_id": "zhaolei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516093040.ply",
+    "cobb_angle": 20.187140005023238,
+    "subject_id": "wangzengbo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516093116.ply",
+    "cobb_angle": 17.633123078705403,
+    "subject_id": "zhangjiashuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516093358.ply",
+    "cobb_angle": 24.16589541698528,
+    "subject_id": "zhangjiahsuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516093518.ply",
+    "cobb_angle": 30.409927189668,
+    "subject_id": "zhangzizhou"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516093605.ply",
+    "cobb_angle": 20.199655369423922,
+    "subject_id": "wukuoyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516093700.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "niubo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516093846.ply",
+    "cobb_angle": 27.696852626171,
+    "subject_id": "wanghaoyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516094021.ply",
+    "cobb_angle": 27.3612953513082,
+    "subject_id": "cuiyitian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516094150.ply",
+    "cobb_angle": 15.851936926434,
+    "subject_id": "zhangjiazhen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516094214.ply",
+    "cobb_angle": 22.88640328707276,
+    "subject_id": "liuyuekuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516094300.ply",
+    "cobb_angle": 24.52202675677312,
+    "subject_id": "niuruixi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516094430.ply",
+    "cobb_angle": 29.46877939747272,
+    "subject_id": "wumengyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516094514.ply",
+    "cobb_angle": 29.17072661434288,
+    "subject_id": "liuqizhen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516094657.ply",
+    "cobb_angle": 27.93426504112528,
+    "subject_id": "liuhexu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516094724.ply",
+    "cobb_angle": 24.62508064682304,
+    "subject_id": "zhangwangkunku"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516094850.ply",
+    "cobb_angle": 17.828354040846,
+    "subject_id": "niuyuda"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516094937.ply",
+    "cobb_angle": 18.08204578824624,
+    "subject_id": "tianxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516095031.ply",
+    "cobb_angle": 26.82336426748696,
+    "subject_id": "liubo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516095124.ply",
+    "cobb_angle": 15.30754082888324,
+    "subject_id": "liangzewen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516095245.ply",
+    "cobb_angle": 21.2285747279058,
+    "subject_id": "tianjiaxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516095336.ply",
+    "cobb_angle": 14.35713540836208,
+    "subject_id": "zhaoshubo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516095421.ply",
+    "cobb_angle": 28.79274910024132,
+    "subject_id": "liuzishuai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516095508.ply",
+    "cobb_angle": 37.5944552270272,
+    "subject_id": "wangmao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516095627.ply",
+    "cobb_angle": 15.59138549805228,
+    "subject_id": "songtianlin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516095710.ply",
+    "cobb_angle": 23.62337863646248,
+    "subject_id": "xujiankang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516095817.ply",
+    "cobb_angle": 20.92819704146624,
+    "subject_id": "wangzicheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516095922.ply",
+    "cobb_angle": 20.534376980769,
+    "subject_id": "wangziye"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516100038.ply",
+    "cobb_angle": 26.01575951004552,
+    "subject_id": "wminghan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516100123.ply",
+    "cobb_angle": 13.95190302869452,
+    "subject_id": "liushanchang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516100204.ply",
+    "cobb_angle": 29.48611625611412,
+    "subject_id": "lumengyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516100336.ply",
+    "cobb_angle": 19.01909996515368,
+    "subject_id": "niuhaosen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516100402.ply",
+    "cobb_angle": 16.44640146519244,
+    "subject_id": "menglingyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516100542.ply",
+    "cobb_angle": 17.87678785616956,
+    "subject_id": "liuhaoqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516100605.ply",
+    "cobb_angle": 18.9746280264286,
+    "subject_id": "gaowenyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516100743.ply",
+    "cobb_angle": 19.972491851118278,
+    "subject_id": "shitianzan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516100838.ply",
+    "cobb_angle": 50.2315194046392,
+    "subject_id": "ansenlei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516100922.ply",
+    "cobb_angle": 17.377563199483802,
+    "subject_id": "yangjunxi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516101007.ply",
+    "cobb_angle": 24.9693378217788,
+    "subject_id": "tianyuchen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516101153.ply",
+    "cobb_angle": 25.9582449852186,
+    "subject_id": "shiboxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516101214.ply",
+    "cobb_angle": 38.01999594848248,
+    "subject_id": "liangyuze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516101330.ply",
+    "cobb_angle": 20.12403496952504,
+    "subject_id": "zhangjinshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516101456.ply",
+    "cobb_angle": 20.798310670524,
+    "subject_id": "zhangzishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516101538.ply",
+    "cobb_angle": 23.265524484716,
+    "subject_id": "dongmushuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516101656.ply",
+    "cobb_angle": 21.96404337049604,
+    "subject_id": "cuizheyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516101742.ply",
+    "cobb_angle": 26.678319701992,
+    "subject_id": "niuyikai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516101811.ply",
+    "cobb_angle": 25.29842135934952,
+    "subject_id": "nan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516101908.ply",
+    "cobb_angle": 20.89060511793128,
+    "subject_id": "xuhaoze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516102055.ply",
+    "cobb_angle": 28.83679657852088,
+    "subject_id": "liuyichang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516102158.ply",
+    "cobb_angle": 17.8032853833984,
+    "subject_id": "liyuming"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516102219.ply",
+    "cobb_angle": 28.02016033053068,
+    "subject_id": "lusiyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516102318.ply",
+    "cobb_angle": 26.24429190886928,
+    "subject_id": "shiboxu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516102443.ply",
+    "cobb_angle": 46.276345616592,
+    "subject_id": "liuyuhan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516102500.ply",
+    "cobb_angle": 25.6148640233102,
+    "subject_id": "niukangshuai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516102600.ply",
+    "cobb_angle": 17.8846470517906,
+    "subject_id": "dongyushuai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516102721.ply",
+    "cobb_angle": 25.68258626036508,
+    "subject_id": "liyicong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516102807.ply",
+    "cobb_angle": 21.963400751189837,
+    "subject_id": "liuyaozixi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516102902.ply",
+    "cobb_angle": 17.48258057192524,
+    "subject_id": "wangyanghe"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516103016.ply",
+    "cobb_angle": 26.21508926600256,
+    "subject_id": "jinweizheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516103155.ply",
+    "cobb_angle": 27.41833817953176,
+    "subject_id": "majinze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516103222.ply",
+    "cobb_angle": 25.7454845788816,
+    "subject_id": "dongyuhui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516103309.ply",
+    "cobb_angle": 37.817117898157875,
+    "subject_id": "zhangyan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516103410.ply",
+    "cobb_angle": 18.1571289007668,
+    "subject_id": "liangjiacheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516103554.ply",
+    "cobb_angle": 23.812431492111,
+    "subject_id": "zhochenxu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516103630.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "zhaoziwei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516103716.ply",
+    "cobb_angle": 45.5362494837728,
+    "subject_id": "songzeshuai"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516105500.ply",
+    "cobb_angle": 24.99245373179892,
+    "subject_id": "wangyikuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516105621.ply",
+    "cobb_angle": 27.34217140275444,
+    "subject_id": "zhangyaoran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516105750.ply",
+    "cobb_angle": 17.01295859572192,
+    "subject_id": "zhaosicheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516105814.ply",
+    "cobb_angle": 18.88131678319376,
+    "subject_id": "liutianyou"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516105945.ply",
+    "cobb_angle": 42.73238378175484,
+    "subject_id": "sunhoaran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516110000.ply",
+    "cobb_angle": 25.84948965180024,
+    "subject_id": "songkunlong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516110121.ply",
+    "cobb_angle": 29.2425457660194,
+    "subject_id": "yanying"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516110246.ply",
+    "cobb_angle": 15.4658725703478,
+    "subject_id": "wanghaowu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516110302.ply",
+    "cobb_angle": 15.98355632421896,
+    "subject_id": "huanziliang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516110431.ply",
+    "cobb_angle": 23.77407473381696,
+    "subject_id": "furuofei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516110653.ply",
+    "cobb_angle": 19.97638669999884,
+    "subject_id": "luotianrui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516110741.ply",
+    "cobb_angle": 21.657190631985237,
+    "subject_id": "zhangwiechen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516110842.ply",
+    "cobb_angle": 14.8518536066948,
+    "subject_id": "hesiyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516110931.ply",
+    "cobb_angle": 14.57893775157752,
+    "subject_id": "yanman"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516111051.ply",
+    "cobb_angle": 29.89887953421096,
+    "subject_id": "liujiahao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516111106.ply",
+    "cobb_angle": 18.38480217826628,
+    "subject_id": "zhangzuchuang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516111244.ply",
+    "cobb_angle": 15.47314925726676,
+    "subject_id": "liujiashuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516111314.ply",
+    "cobb_angle": 18.13674005375628,
+    "subject_id": "niuyuansheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516111400.ply",
+    "cobb_angle": 18.46653900732868,
+    "subject_id": "fanshiwen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516111645.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "wangziteng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516111715.ply",
+    "cobb_angle": 16.51648888116572,
+    "subject_id": "huahaoran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516111807.ply",
+    "cobb_angle": 20.099829349964438,
+    "subject_id": "zhanghaowei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516111951.ply",
+    "cobb_angle": 27.75280234568176,
+    "subject_id": "wangruolin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516112006.ply",
+    "cobb_angle": 16.63211149017432,
+    "subject_id": "wulei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516112122.ply",
+    "cobb_angle": 18.17052120642164,
+    "subject_id": "zhapxizhuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516112201.ply",
+    "cobb_angle": 17.182054320434958,
+    "subject_id": "niuchenyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516112336.ply",
+    "cobb_angle": 27.09878878870824,
+    "subject_id": "lizishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516112402.ply",
+    "cobb_angle": 25.13499955480952,
+    "subject_id": "zhangbochao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516112543.ply",
+    "cobb_angle": 18.882906848214922,
+    "subject_id": "zhenghanyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516112643.ply",
+    "cobb_angle": 17.828273857933638,
+    "subject_id": "zhaoziyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516112750.ply",
+    "cobb_angle": 34.522986139014,
+    "subject_id": "liuluoshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516112808.ply",
+    "cobb_angle": 24.55012012474392,
+    "subject_id": "lixiaopeng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516113649.ply",
+    "cobb_angle": 23.16421122660936,
+    "subject_id": "xuzijun"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516113712.ply",
+    "cobb_angle": 21.40276808282924,
+    "subject_id": "liuhanheng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516113821.ply",
+    "cobb_angle": 18.579600472476322,
+    "subject_id": "lishangze"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516113956.ply",
+    "cobb_angle": 15.08474665863024,
+    "subject_id": "fanyishuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516114040.ply",
+    "cobb_angle": 16.46417060226692,
+    "subject_id": "sunshuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516114115.ply",
+    "cobb_angle": 29.1250753874916,
+    "subject_id": "huaxurui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516114208.ply",
+    "cobb_angle": 17.18325616656248,
+    "subject_id": "cuishouxiang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516114343.ply",
+    "cobb_angle": 26.89987500757424,
+    "subject_id": "guoruihe"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516114433.ply",
+    "cobb_angle": 41.208761979309,
+    "subject_id": "niushuquan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516114515.ply",
+    "cobb_angle": 28.93503155435468,
+    "subject_id": "xueyuhao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516114618.ply",
+    "cobb_angle": 29.06945046340744,
+    "subject_id": "xuezebiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516114735.ply",
+    "cobb_angle": 21.92820804107372,
+    "subject_id": "wuyuhang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516114836.ply",
+    "cobb_angle": 47.6309381482448,
+    "subject_id": "shixinglei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516114932.ply",
+    "cobb_angle": 28.79899781810788,
+    "subject_id": "limingyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516115002.ply",
+    "cobb_angle": 25.59313381764184,
+    "subject_id": "zhangzongzhe"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516115141.ply",
+    "cobb_angle": 15.92791262467632,
+    "subject_id": "zhaozixiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516115253.ply",
+    "cobb_angle": 22.24503680622268,
+    "subject_id": "taomuxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514084915.ply",
+    "cobb_angle": 18.72696066022276,
+    "subject_id": "wangxinyuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514090059.ply",
+    "cobb_angle": 15.15669947653684,
+    "subject_id": "chenyuqing"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514090815.ply",
+    "cobb_angle": 29.0242135645208,
+    "subject_id": "chenyutong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514091330.ply",
+    "cobb_angle": 19.26712518837072,
+    "subject_id": "hanyifei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514091506.ply",
+    "cobb_angle": 18.98325462401412,
+    "subject_id": "liangshihan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514092010.ply",
+    "cobb_angle": 25.41195564684732,
+    "subject_id": "wangzhenghan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514092331.ply",
+    "cobb_angle": 37.4935912541054,
+    "subject_id": "wangzhengyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514092614.ply",
+    "cobb_angle": 52.1515077980684,
+    "subject_id": "huajingyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514093242.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "liumeixi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514093332.ply",
+    "cobb_angle": 21.83735295216836,
+    "subject_id": "zhangjinghan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514094514.ply",
+    "cobb_angle": 22.8224442909934,
+    "subject_id": "liangchenxi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514095601.ply",
+    "cobb_angle": 47.3337656582772,
+    "subject_id": "liwenqing"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514095841.ply",
+    "cobb_angle": 20.56077529753848,
+    "subject_id": "yangjinglin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514100241.ply",
+    "cobb_angle": 20.95562849523272,
+    "subject_id": "ningyike"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514101111.ply",
+    "cobb_angle": 25.81572435994496,
+    "subject_id": "liuyicong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514101523.ply",
+    "cobb_angle": 58.9322165348532,
+    "subject_id": "liyutong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514102401.ply",
+    "cobb_angle": 34.8138720138498,
+    "subject_id": "kangxichen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514102537.ply",
+    "cobb_angle": 24.4747970927148,
+    "subject_id": "shangyuxin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514102704.ply",
+    "cobb_angle": 20.86055280966452,
+    "subject_id": "zhoumiaohan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514103024.ply",
+    "cobb_angle": 14.4822020430812,
+    "subject_id": "hujiamiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514103301.ply",
+    "cobb_angle": 28.52637249287436,
+    "subject_id": "wangjiarui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514104237.ply",
+    "cobb_angle": 22.9738060201438,
+    "subject_id": "qinshilu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514110551.ply",
+    "cobb_angle": 14.06433103284128,
+    "subject_id": "zhengyuchang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514110710.ply",
+    "cobb_angle": 18.67347562884816,
+    "subject_id": "liudingyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514110836.ply",
+    "cobb_angle": 28.8979188715872,
+    "subject_id": "wangzinuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514110945.ply",
+    "cobb_angle": 16.02588352633476,
+    "subject_id": "zhangyichen"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514111017.ply",
+    "cobb_angle": 22.764289081406,
+    "subject_id": "liujie"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514152353.ply",
+    "cobb_angle": 25.25786349852424,
+    "subject_id": "xushaoting"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514155754.ply",
+    "cobb_angle": 21.01390021936664,
+    "subject_id": "wuyizhuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514162004.ply",
+    "cobb_angle": 24.91358247696548,
+    "subject_id": "liuxinyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0514164941.ply",
+    "cobb_angle": 26.97867559123144,
+    "subject_id": "gaoziqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0514172547.ply",
+    "cobb_angle": 23.56554046587412,
+    "subject_id": "xuhexuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515082656.ply",
+    "cobb_angle": 14.72378679023792,
+    "subject_id": "shaoyuhan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515082927.ply",
+    "cobb_angle": 24.79217566174064,
+    "subject_id": "yuhanyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515083032.ply",
+    "cobb_angle": 21.869629769975482,
+    "subject_id": "dengzixuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515083501.ply",
+    "cobb_angle": 14.12288439480148,
+    "subject_id": "sunruoxi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515083751.ply",
+    "cobb_angle": 27.25658027796184,
+    "subject_id": "nanwenting"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515085247.ply",
+    "cobb_angle": 23.97712889055672,
+    "subject_id": "mamuyao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515085946.ply",
+    "cobb_angle": 19.705516731235917,
+    "subject_id": "duyiran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515090349.ply",
+    "cobb_angle": 18.760843355619798,
+    "subject_id": "mayuejia"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515091149.ply",
+    "cobb_angle": 29.76762512067972,
+    "subject_id": "lipeini"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515091717.ply",
+    "cobb_angle": 17.08036318706684,
+    "subject_id": "dengwanqing"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515092350.ply",
+    "cobb_angle": 26.30249367276,
+    "subject_id": "sunjing"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515151635.ply",
+    "cobb_angle": 19.967039572865758,
+    "subject_id": "wangyuqing"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515153447.ply",
+    "cobb_angle": 18.3082566167612,
+    "subject_id": "haochentong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515154005.ply",
+    "cobb_angle": 25.51181182733236,
+    "subject_id": "gaoruoxi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515154941.ply",
+    "cobb_angle": 21.315240741165198,
+    "subject_id": "gusitong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515160306.ply",
+    "cobb_angle": 20.893385493315442,
+    "subject_id": "qianyixuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515161519.ply",
+    "cobb_angle": 15.458699493455,
+    "subject_id": "tangyuening"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515162133.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "tiexiulan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0515165901.ply",
+    "cobb_angle": 19.09402294508752,
+    "subject_id": "wangtianxin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515170050.ply",
+    "cobb_angle": 15.59125094994852,
+    "subject_id": "xuesiqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515170158.ply",
+    "cobb_angle": 28.93588653221004,
+    "subject_id": "duanbingjing"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515170211.ply",
+    "cobb_angle": 18.07732170933868,
+    "subject_id": "chensiyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515170306.ply",
+    "cobb_angle": 20.03263412199776,
+    "subject_id": "gaoge"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515170420.ply",
+    "cobb_angle": 26.822538770935,
+    "subject_id": "wangning"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515170724.ply",
+    "cobb_angle": 22.66735998669364,
+    "subject_id": "zhaochenyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515173023.ply",
+    "cobb_angle": 27.3270429758728,
+    "subject_id": "jijiaxin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515173123.ply",
+    "cobb_angle": 30.5634887557576,
+    "subject_id": "zhangmenghan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515173250.ply",
+    "cobb_angle": 27.9536991797204,
+    "subject_id": "zhuomiaohan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515173306.ply",
+    "cobb_angle": 24.61827772308692,
+    "subject_id": "wangmengcan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515173439.ply",
+    "cobb_angle": 37.2748427533812,
+    "subject_id": "wumeiyan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0515173639.ply",
+    "cobb_angle": 28.27524366521372,
+    "subject_id": "zhengyixuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516091355.ply",
+    "cobb_angle": 56.2573528526112,
+    "subject_id": "wangshinuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516092707.ply",
+    "cobb_angle": 17.912928217163362,
+    "subject_id": "wanghanxiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516092910.ply",
+    "cobb_angle": 14.99059575305496,
+    "subject_id": "dongyujia"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516093402.ply",
+    "cobb_angle": 29.3005412623618,
+    "subject_id": "dongsiqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516093952.ply",
+    "cobb_angle": 26.1476412644262,
+    "subject_id": "chenna"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516103846.ply",
+    "cobb_angle": 22.10250076634608,
+    "subject_id": "mengyishan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516103926.ply",
+    "cobb_angle": 19.28259507523044,
+    "subject_id": "wangruoxi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516104049.ply",
+    "cobb_angle": 17.82278217920592,
+    "subject_id": "niuziteng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516104131.ply",
+    "cobb_angle": 24.65946816941084,
+    "subject_id": "luoyuhan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516104209.ply",
+    "cobb_angle": 27.82500977527784,
+    "subject_id": "liuyilin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516104318.ply",
+    "cobb_angle": 21.81271647079072,
+    "subject_id": "dongjiayi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516104425.ply",
+    "cobb_angle": 18.941467643049442,
+    "subject_id": "zhangqiaonuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516104553.ply",
+    "cobb_angle": 28.1075891913054,
+    "subject_id": "liyufei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516104659.ply",
+    "cobb_angle": 28.83223973875208,
+    "subject_id": "duxinlei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516104721.ply",
+    "cobb_angle": 53.578718364064,
+    "subject_id": "zhangyuxi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516104929.ply",
+    "cobb_angle": 14.00313558264264,
+    "subject_id": "yangqiqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516105035.ply",
+    "cobb_angle": 53.49119118659,
+    "subject_id": "suntianshuang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516105135.ply",
+    "cobb_angle": 15.27481392368924,
+    "subject_id": "wangyunuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516105238.ply",
+    "cobb_angle": 15.6198681005314,
+    "subject_id": "shiyafei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516105300.ply",
+    "cobb_angle": 17.673984536170522,
+    "subject_id": "dongbohan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516105403.ply",
+    "cobb_angle": 16.48099025004564,
+    "subject_id": "zhangyuxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516110503.ply",
+    "cobb_angle": 19.89533440012888,
+    "subject_id": "niuyiran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516111514.ply",
+    "cobb_angle": 18.36271570036212,
+    "subject_id": "chenyuxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516112903.ply",
+    "cobb_angle": 29.30493907270268,
+    "subject_id": "wangyaqi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516113037.ply",
+    "cobb_angle": 17.307854254467642,
+    "subject_id": "niusitong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516113253.ply",
+    "cobb_angle": 24.73395307724732,
+    "subject_id": "liuyuwei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516113331.ply",
+    "cobb_angle": 22.897846170266,
+    "subject_id": "zhangxiayao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516113440.ply",
+    "cobb_angle": 42.28980296862968,
+    "subject_id": "huajiatong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_male/Data_raw/Points_cloud0516115309.ply",
+    "cobb_angle": 31.6015048874842,
+    "subject_id": "liujiaqian"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516115400.ply",
+    "cobb_angle": 33.789517066638396,
+    "subject_id": "liuxinxin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516115513.ply",
+    "cobb_angle": 17.71074813391504,
+    "subject_id": "huyumei"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516115633.ply",
+    "cobb_angle": 26.96857020423184,
+    "subject_id": "wangziyan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516115718.ply",
+    "cobb_angle": 14.97610265751944,
+    "subject_id": "menglingjiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516115825.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "dujiaxin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516115929.ply",
+    "cobb_angle": 29.42931970137692,
+    "subject_id": "fengxirui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516120006.ply",
+    "cobb_angle": 15.97672773169692,
+    "subject_id": "tianjiaran"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516120246.ply",
+    "cobb_angle": 29.33842099052024,
+    "subject_id": "zhaoxinyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516120317.ply",
+    "cobb_angle": 15.8862016682674,
+    "subject_id": "xuxinyue"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516120413.ply",
+    "cobb_angle": 26.58310773770644,
+    "subject_id": "zhangtianyue"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516120721.ply",
+    "cobb_angle": 14.34121463432116,
+    "subject_id": "maxinixn"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516120945.ply",
+    "cobb_angle": 25.7687188551124,
+    "subject_id": "zhangyuhan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516121016.ply",
+    "cobb_angle": 14.70760099113384,
+    "subject_id": "liuningning"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516121103.ply",
+    "cobb_angle": 21.487471480422002,
+    "subject_id": "zhangjairui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516121206.ply",
+    "cobb_angle": 16.47466712853644,
+    "subject_id": "zhengxueying"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516121332.ply",
+    "cobb_angle": 29.73262649470356,
+    "subject_id": "niusijia"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516121530.ply",
+    "cobb_angle": 28.15104000767936,
+    "subject_id": "cuixinjia"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516121605.ply",
+    "cobb_angle": 21.174447962192282,
+    "subject_id": "liubudan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516121712.ply",
+    "cobb_angle": 60.0,
+    "subject_id": "wangmiao"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516121833.ply",
+    "cobb_angle": 16.5093665513362,
+    "subject_id": "shisirui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516121934.ply",
+    "cobb_angle": 14.5834380141794,
+    "subject_id": "sunyiyang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516122156.ply",
+    "cobb_angle": 27.54727296247384,
+    "subject_id": "zhaoyuxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516122300.ply",
+    "cobb_angle": 20.19722295213268,
+    "subject_id": "mayixuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516122547.ply",
+    "cobb_angle": 25.52418967640128,
+    "subject_id": "gaoyuhan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516122649.ply",
+    "cobb_angle": 24.00616418142412,
+    "subject_id": "wumanyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516122723.ply",
+    "cobb_angle": 21.15650744744708,
+    "subject_id": "jiameiyi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516122917.ply",
+    "cobb_angle": 24.49345640936912,
+    "subject_id": "hanyirui"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516123026.ply",
+    "cobb_angle": 31.9440337982262,
+    "subject_id": "limengting"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516123153.ply",
+    "cobb_angle": 15.98781950160704,
+    "subject_id": "shijinru"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516123250.ply",
+    "cobb_angle": 19.20255973238624,
+    "subject_id": "zhangxinqing"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516123335.ply",
+    "cobb_angle": 23.29055420005536,
+    "subject_id": "zhuziyu"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516123428.ply",
+    "cobb_angle": 17.545281085172363,
+    "subject_id": "zhangjiayi"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516123547.ply",
+    "cobb_angle": 17.39472533710756,
+    "subject_id": "wangzimeng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516123631.ply",
+    "cobb_angle": 28.30059501983584,
+    "subject_id": "liujinrong"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516123758.ply",
+    "cobb_angle": 15.79597960083124,
+    "subject_id": "hanyilin"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516123812.ply",
+    "cobb_angle": 26.59978591902172,
+    "subject_id": "hanyining"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516123916.ply",
+    "cobb_angle": 16.40605640209328,
+    "subject_id": "niuyifan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516124139.ply",
+    "cobb_angle": 25.28671096352616,
+    "subject_id": "tianjiaxuan"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516124344.ply",
+    "cobb_angle": 20.47602336669768,
+    "subject_id": "yanshumeng"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516124425.ply",
+    "cobb_angle": 25.96814818978096,
+    "subject_id": "zhangjiachang"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516124548.ply",
+    "cobb_angle": 25.39659058720776,
+    "subject_id": "fanyinuo"
+  },
+  {
+    "point_cloud": "廊坊筛查数据/Data_Langfang_female/Data_raw/Points_cloud0516124645.ply",
+    "cobb_angle": 29.37378939139088,
+    "subject_id": "liuziye"
+  }
+]

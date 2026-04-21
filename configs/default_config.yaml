@@ -1,0 +1,89 @@
+# 统一脊柱侧弯分析模型默认配置
+
+# 模型配置
+model:
+  num_points: 1024
+  num_group: 64
+  group_size: 32
+  embed_dim: 384
+  depth: 4
+  num_heads: 6
+  mask_ratio: 0.6
+  
+  # PD-Flow 去噪配置
+  denoising:
+    enabled: true
+    nflow_module: 8
+    aug_channel: 32
+    cut_channel: 6
+    disentangle: "LCC"  # FBM, LBM, LCC
+  
+  # 脊柱感知配置
+  spine_aware:
+    enabled: true
+    hidden_dim: 64
+  
+  # 卡尔曼滤波配置
+  kalman:
+    enabled: true
+    process_noise: 0.01
+    measurement_noise: 0.1
+    use_adaptive: true
+    num_steps: 5
+
+# 数据配置
+data:
+  num_points: 1024
+  num_group: 64
+  noise_std: 0.02
+  augment: true
+  normalize: true
+
+# 训练配置
+training:
+  epochs: 100
+  batch_size: 16
+  num_workers: 4
+  
+  # 优化器
+  optimizer:
+    type: "AdamW"
+    lr: 0.001
+    weight_decay: 0.05
+  
+  # 学习率调度
+  scheduler:
+    type: "cosine"
+    eta_min: 0.00001
+  
+  # 梯度裁剪
+  grad_clip: 1.0
+
+# 损失函数配置
+loss:
+  type: "unified"
+  
+  # 去噪损失
+  denoise_weight: 1.0
+  nll_weight: 0.000001
+  consistency_weight: 10.0
+  emd_weight: 0.1
+  
+  # 多任务损失
+  cobb_weight: 1.0
+  detection_weight: 1.0
+  keypoint_weight: 0.5
+  centerline_weight: 0.3
+  
+  # 特性
+  use_uncertainty: true
+  use_focal_loss: true
+  use_huber_loss: true
+  huber_delta: 5.0
+  use_dynamic_weighting: false
+
+# 推理配置
+inference:
+  device: "cuda"
+  save_denoised: true
+  visualize: false

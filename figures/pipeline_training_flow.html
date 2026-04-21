@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>USANet Fig.2 Style Sketch</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    svg {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      background: #ffffff;
+    }
+    .panel {
+      fill: #ffffff;
+      stroke: #8a8a8a;
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+      rx: 10;
+      ry: 10;
+    }
+    .flow-box {
+      fill: #eef6ff;
+      stroke: #377bc8;
+      stroke-width: 1.6;
+      rx: 8;
+      ry: 8;
+    }
+    .innovation-box {
+      fill: #fff5cf;
+      stroke: #c79c22;
+      stroke-width: 1.6;
+      rx: 8;
+      ry: 8;
+    }
+    .base-box {
+      fill: #f2f2f2;
+      stroke: #a2a2a2;
+      stroke-width: 1.3;
+      rx: 8;
+      ry: 8;
+    }
+    .token-box {
+      fill: #f8fbff;
+      stroke: #719dd6;
+      stroke-width: 1.2;
+      rx: 6;
+      ry: 6;
+    }
+    .arrow {
+      stroke: #333333;
+      stroke-width: 1.8;
+      marker-end: url(#arrowhead);
+    }
+    .arrow-dash {
+      stroke: #2f6fb1;
+      stroke-width: 1.6;
+      stroke-dasharray: 6 3;
+      marker-end: url(#arrowheadBlue);
+    }
+    .arrow-back {
+      stroke: #c53030;
+      stroke-width: 1.8;
+      stroke-dasharray: 7 4;
+      marker-end: url(#arrowheadRed);
+    }
+    .loss-box {
+      fill: #fff1f1;
+      stroke: #d96a6a;
+      stroke-width: 1.3;
+      rx: 7;
+      ry: 7;
+    }
+    .total-box {
+      fill: #ffe8e8;
+      stroke: #c53030;
+      stroke-width: 1.5;
+      rx: 8;
+      ry: 8;
+    }
+    .loss-link {
+      stroke: #6b6b6b;
+      stroke-width: 1.1;
+      stroke-dasharray: 3 3;
+    }
+    .train-band {
+      fill: #fff8f8;
+      stroke: #e8b3b3;
+      stroke-width: 1.1;
+      rx: 8;
+      ry: 8;
+    }
+    .t-title {
+      font-size: 19px;
+      font-weight: 700;
+      fill: #1f1f1f;
+    }
+    .t-panel {
+      font-size: 13px;
+      font-weight: 700;
+      fill: #202020;
+    }
+    .t-main {
+      font-size: 12px;
+      font-weight: 600;
+      fill: #1f1f1f;
+    }
+    .t-sub {
+      font-size: 10px;
+      fill: #3a3a3a;
+    }
+    .t-legend {
+      font-size: 9.5px;
+      fill: #2f2f2f;
+    }
+    .t-note {
+      font-size: 9px;
+      fill: #1b5aa0;
+      font-style: italic;
+    }
+    .t-back {
+      font-size: 9px;
+      fill: #b42323;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#333333" />
+      </marker>
+      <marker id="arrowheadBlue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#2f6fb1" />
+      </marker>
+      <marker id="arrowheadRed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#c53030" />
+      </marker>
+    </defs>
+
+    <text x="800" y="42" text-anchor="middle" class="t-title">
+      USANet Fig.2 Style Sketch (a-e)
+    </text>
+    <text x="800" y="64" text-anchor="middle" class="t-sub">
+      Overall architecture of USANet for point-cloud scoliosis analysis
+    </text>
+
+    <!-- (a) top panel -->
+    <rect class="panel" x="40" y="85" width="1520" height="390" />
+    <text x="58" y="112" class="t-panel">(a) Overall architecture</text>
+    <g transform="translate(1238,96)">
+      <rect class="token-box" x="0" y="0" width="300" height="60" />
+      <line class="arrow" x1="12" y1="16" x2="84" y2="16" />
+      <text x="92" y="20" class="t-legend">Forward data flow</text>
+      <line class="arrow-back" x1="12" y1="32" x2="84" y2="32" />
+      <text x="92" y="36" class="t-legend">Backward gradient flow</text>
+      <line class="arrow-dash" x1="12" y1="48" x2="84" y2="48" />
+      <text x="92" y="52" class="t-legend">Auxiliary geometric fusion path</text>
+    </g>
+
+    <!-- a: main flow (training-oriented layout) -->
+    <g transform="translate(62,138)">
+      <!-- left input / supervision -->
+      <rect class="base-box" x="0" y="48" width="128" height="84" />
+      <text x="64" y="82" text-anchor="middle" class="t-main">Noisy Input</text>
+      <text x="64" y="102" text-anchor="middle" class="t-sub">Point Cloud P^n</text>
+
+      <rect class="token-box" x="0" y="148" width="128" height="70" />
+      <text x="64" y="174" text-anchor="middle" class="t-sub">GT labels</text>
+      <text x="64" y="192" text-anchor="middle" class="t-sub">Cobb / Kp / Centerline</text>
+
+      <!-- encoder -->
+      <rect class="flow-box" x="170" y="26" width="210" height="176" />
+      <text x="275" y="48" text-anchor="middle" class="t-main">Stage-1 Denoiser</text>
+      <rect class="innovation-box" x="186" y="64" width="84" height="38" />
+      <rect class="innovation-box" x="278" y="64" width="84" height="38" />
+      <text x="228" y="88" text-anchor="middle" class="t-sub">PD-Flow</text>
+      <text x="320" y="88" text-anchor="middle" class="t-sub">Kalman</text>
+      <rect class="base-box" x="206" y="118" width="140" height="58" />
+      <text x="276" y="145" text-anchor="middle" class="t-sub">Output: P_hat</text>
+      <text x="276" y="161" text-anchor="middle" class="t-sub">noise-suppressed cloud</text>
+
+      <rect class="flow-box" x="420" y="26" width="248" height="176" />
+      <text x="544" y="42" text-anchor="middle" class="t-main">Stage-2a: Transformer Encoder</text>
+      <text x="544" y="102" text-anchor="middle" class="t-sub">Stage-2b: Point Patch Embedding</text>
+      <rect class="base-box" x="438" y="64" width="52" height="36" />
+      <rect class="base-box" x="496" y="64" width="52" height="36" />
+      <rect class="flow-box" x="554" y="64" width="54" height="36" />
+      <rect class="flow-box" x="614" y="64" width="40" height="36" />
+      <text x="464" y="86" text-anchor="middle" class="t-sub">FPS</text>
+      <text x="522" y="86" text-anchor="middle" class="t-sub">KNN</text>
+      <text x="581" y="86" text-anchor="middle" class="t-sub">Embed</text>
+      <text x="634" y="86" text-anchor="middle" class="t-sub">MHSA</text>
+      <rect class="innovation-box" x="458" y="116" width="172" height="62" />
+      <text x="544" y="143" text-anchor="middle" class="t-sub">Spine-aware operator</text>
+      <text x="544" y="160" text-anchor="middle" class="t-sub">shared feature f</text>
+
+      <!-- heads / output -->
+      <rect class="flow-box" x="708" y="26" width="316" height="176" />
+      <text x="866" y="48" text-anchor="middle" class="t-main">Stage-3 Multi-task Heads</text>
+      <rect class="innovation-box" x="724" y="64" width="92" height="36" />
+      <rect class="innovation-box" x="822" y="64" width="92" height="36" />
+      <rect class="base-box" x="920" y="64" width="92" height="36" />
+      <rect class="base-box" x="724" y="114" width="92" height="36" />
+      <rect class="base-box" x="822" y="114" width="190" height="36" />
+      <text x="770" y="86" text-anchor="middle" class="t-sub">theta_reg</text>
+      <text x="868" y="86" text-anchor="middle" class="t-sub">sigma^2</text>
+      <text x="966" y="86" text-anchor="middle" class="t-sub">vertebrae</text>
+      <text x="770" y="136" text-anchor="middle" class="t-sub">keypoints</text>
+      <text x="917" y="136" text-anchor="middle" class="t-sub">centerline -> theta_geom</text>
+
+      <rect class="base-box" x="1050" y="54" width="344" height="86" />
+      <text x="1222" y="80" text-anchor="middle" class="t-main">Inference fusion output</text>
+      <text x="1222" y="99" text-anchor="middle" class="t-sub">w_reg = 1/(1+sigma^2)</text>
+      <text x="1222" y="117" text-anchor="middle" class="t-sub">theta_final = w_reg*theta_reg + (1-w_reg)*theta_geom</text>
+
+      <!-- forward arrows -->
+      <line class="arrow" x1="128" y1="90" x2="170" y2="90" />
+      <line class="arrow" x1="380" y1="90" x2="420" y2="90" />
+      <line class="arrow" x1="668" y1="90" x2="708" y2="90" />
+      <line class="arrow" x1="1024" y1="90" x2="1050" y2="90" />
+
+      <!-- optional skip -->
+      <line class="arrow-dash" x1="382" y1="36" x2="1050" y2="36" />
+      <text x="708" y="30" text-anchor="middle" class="t-note">Skip Connection (optional)</text>
+
+      <!-- training lane -->
+      <rect class="train-band" x="0" y="236" width="1394" height="78" />
+      <text x="12" y="252" class="t-back">Training loop: compute losses -> sum to L_total -> backprop through heads/encoder/denoiser</text>
+
+      <rect class="loss-box" x="760" y="260" width="74" height="30" />
+      <rect class="loss-box" x="840" y="260" width="74" height="30" />
+      <rect class="loss-box" x="920" y="260" width="74" height="30" />
+      <rect class="loss-box" x="1000" y="260" width="98" height="30" />
+      <text x="797" y="279" text-anchor="middle" class="t-sub">L_cobb</text>
+      <text x="877" y="279" text-anchor="middle" class="t-sub">L_unc</text>
+      <text x="957" y="279" text-anchor="middle" class="t-sub">L_kp</text>
+      <text x="1049" y="279" text-anchor="middle" class="t-sub">L_centerline</text>
+
+      <rect class="total-box" x="1112" y="254" width="282" height="42" />
+      <text x="1253" y="270" text-anchor="middle" class="t-sub">L_total = lambda1*L_cobb + lambda2*L_unc</text>
+      <text x="1253" y="286" text-anchor="middle" class="t-sub">+ lambda3*L_kp + lambda4*L_centerline</text>
+
+      <line class="loss-link" x1="797" y1="260" x2="1168" y2="254" />
+      <line class="loss-link" x1="877" y1="260" x2="1200" y2="254" />
+      <line class="loss-link" x1="957" y1="260" x2="1232" y2="254" />
+      <line class="loss-link" x1="1049" y1="260" x2="1264" y2="254" />
+      <line class="loss-link" x1="128" y1="184" x2="760" y2="276" />
+
+      <!-- backward gradient -->
+      <polyline class="arrow-back" points="1112,275 1030,218 868,218" />
+      <polyline class="arrow-back" points="868,218 622,218 622,206 500,206" />
+      <polyline class="arrow-back" points="500,206 336,206 336,196 236,196" />
+      <text x="878" y="211" class="t-back">grad from task supervision</text>
+      <text x="540" y="199" class="t-back">shared encoder update</text>
+      <text x="240" y="189" class="t-back">denoiser update</text>
+    </g>
+
+    <text x="65" y="454" class="t-sub">
+      Three-stage unified pipeline: PD-Flow denoising, spine-aware token encoding, and multi-task prediction heads.
+    </text>
+    <text x="65" y="470" class="t-note">
+      Training: forward + backward gradient flow. Inference: forward path only.
+    </text>
+
+    <!-- bottom row panels -->
+    <rect class="panel" x="40" y="510" width="365" height="340" />
+    <rect class="panel" x="425" y="510" width="365" height="340" />
+    <rect class="panel" x="810" y="510" width="365" height="340" />
+    <rect class="panel" x="1195" y="510" width="365" height="340" />
+
+    <text x="58" y="535" class="t-panel">(b) Cobb Fusion Module</text>
+    <text x="443" y="535" class="t-panel">(c) Spine-Aware Operator Detail</text>
+    <text x="828" y="535" class="t-panel">(d) Token Partition</text>
+    <text x="1213" y="535" class="t-panel">(e) Token Attention Interaction</text>
+
+    <!-- (b) -->
+    <g transform="translate(60,550)">
+      <rect class="base-box" x="10" y="30" width="130" height="40" />
+      <rect class="base-box" x="10" y="95" width="130" height="40" />
+      <rect class="innovation-box" x="10" y="160" width="130" height="40" />
+      <text x="75" y="55" text-anchor="middle" class="t-sub">theta_reg</text>
+      <text x="75" y="120" text-anchor="middle" class="t-sub">theta_geom</text>
+      <text x="75" y="185" text-anchor="middle" class="t-sub">sigma^2</text>
+      <rect class="flow-box" x="170" y="65" width="180" height="105" />
+      <text x="260" y="92" text-anchor="middle" class="t-sub">w_reg = 1 / (1 + sigma^2)</text>
+      <text x="260" y="118" text-anchor="middle" class="t-sub">theta_final = w_reg*theta_reg</text>
+      <text x="260" y="136" text-anchor="middle" class="t-sub">+ (1-w_reg)*theta_geom</text>
+      <rect class="innovation-box" x="230" y="196" width="110" height="40" />
+      <text x="285" y="220" text-anchor="middle" class="t-sub">theta_final</text>
+      <line class="arrow" x1="140" y1="50" x2="170" y2="88" />
+      <line class="arrow" x1="140" y1="115" x2="170" y2="115" />
+      <line class="arrow" x1="140" y1="180" x2="170" y2="142" />
+      <line class="arrow" x1="260" y1="170" x2="285" y2="196" />
+    </g>
+    <text x="58" y="834" class="t-sub">Uncertainty-aware fusion of regression and geometry Cobb estimates.</text>
+
+    <!-- (c) -->
+    <g transform="translate(445,550)">
+      <rect class="base-box" x="8" y="90" width="110" height="40" />
+      <text x="63" y="114" text-anchor="middle" class="t-sub">P_hat</text>
+      <rect class="innovation-box" x="145" y="25" width="135" height="45" />
+      <rect class="innovation-box" x="145" y="90" width="135" height="45" />
+      <rect class="base-box" x="145" y="155" width="135" height="45" />
+      <text x="213" y="50" text-anchor="middle" class="t-sub">Longitudinal</text>
+      <text x="213" y="108" text-anchor="middle" class="t-sub">Curvature Net</text>
+      <text x="213" y="173" text-anchor="middle" class="t-sub">Local PCA (KNN=16)</text>
+      <rect class="flow-box" x="305" y="82" width="110" height="60" />
+      <text x="360" y="107" text-anchor="middle" class="t-sub">Adaptive</text>
+      <text x="360" y="123" text-anchor="middle" class="t-sub">Weight Net</text>
+      <rect class="innovation-box" x="305" y="170" width="110" height="40" />
+      <text x="360" y="194" text-anchor="middle" class="t-sub">w (mean=1)</text>
+      <line class="arrow" x1="118" y1="110" x2="145" y2="48" />
+      <line class="arrow" x1="118" y1="110" x2="145" y2="112" />
+      <line class="arrow" x1="118" y1="110" x2="145" y2="176" />
+      <line class="arrow" x1="280" y1="48" x2="305" y2="98" />
+      <line class="arrow" x1="280" y1="112" x2="305" y2="112" />
+      <line class="arrow" x1="280" y1="176" x2="305" y2="126" />
+      <line class="arrow" x1="360" y1="142" x2="360" y2="170" />
+      <text x="166" y="17" class="t-note">y_rel -> w_L</text>
+      <text x="158" y="84" class="t-note">(p,n) -> w_C</text>
+    </g>
+    <text x="443" y="834" class="t-sub">Spine-aware operator models longitudinal and curvature priors with adaptive weights.</text>
+
+    <!-- (d) -->
+    <g transform="translate(830,550)">
+      <rect class="base-box" x="10" y="75" width="120" height="50" />
+      <text x="70" y="104" text-anchor="middle" class="t-sub">Point Cloud</text>
+      <rect class="flow-box" x="160" y="30" width="90" height="45" />
+      <text x="205" y="57" text-anchor="middle" class="t-sub">FPS</text>
+      <rect class="flow-box" x="160" y="95" width="90" height="45" />
+      <text x="205" y="122" text-anchor="middle" class="t-sub">KNN</text>
+      <rect class="token-box" x="275" y="30" width="110" height="45" />
+      <rect class="token-box" x="275" y="95" width="110" height="45" />
+      <text x="330" y="57" text-anchor="middle" class="t-sub">base centers</text>
+      <text x="330" y="122" text-anchor="middle" class="t-sub">local patches</text>
+      <rect class="innovation-box" x="140" y="175" width="200" height="55" />
+      <text x="240" y="202" text-anchor="middle" class="t-sub">Output: T_patch + center coords</text>
+      <line class="arrow" x1="130" y1="85" x2="160" y2="52" />
+      <line class="arrow" x1="130" y1="113" x2="160" y2="118" />
+      <line class="arrow" x1="250" y1="52" x2="275" y2="52" />
+      <line class="arrow" x1="250" y1="118" x2="275" y2="118" />
+      <line class="arrow" x1="330" y1="140" x2="280" y2="175" />
+      <line class="arrow" x1="330" y1="75" x2="300" y2="175" />
+    </g>
+    <text x="828" y="834" class="t-sub">FPS+KNN partition forms base centers and local searching patches.</text>
+
+    <!-- (e) -->
+    <g transform="translate(1215,550)">
+      <rect class="token-box" x="12" y="30" width="100" height="42" />
+      <rect class="token-box" x="12" y="86" width="100" height="42" />
+      <text x="62" y="56" text-anchor="middle" class="t-sub">T_cls</text>
+      <text x="62" y="112" text-anchor="middle" class="t-sub">T_patch</text>
+      <rect class="flow-box" x="132" y="56" width="115" height="60" />
+      <text x="189" y="81" text-anchor="middle" class="t-sub">Multi-Head</text>
+      <text x="189" y="97" text-anchor="middle" class="t-sub">Attention</text>
+      <rect class="innovation-box" x="266" y="56" width="110" height="60" />
+      <text x="321" y="82" text-anchor="middle" class="t-sub">updated</text>
+      <text x="321" y="98" text-anchor="middle" class="t-sub">tokens</text>
+      <rect class="base-box" x="266" y="136" width="110" height="95" />
+      <text x="321" y="158" text-anchor="middle" class="t-sub">Heads:</text>
+      <text x="321" y="176" text-anchor="middle" class="t-sub">Cobb / Uncertainty</text>
+      <text x="321" y="194" text-anchor="middle" class="t-sub">Vertebrae / Keypoints</text>
+      <text x="321" y="212" text-anchor="middle" class="t-sub">Centerline</text>
+      <line class="arrow" x1="112" y1="51" x2="132" y2="71" />
+      <line class="arrow" x1="112" y1="107" x2="132" y2="101" />
+      <line class="arrow" x1="247" y1="86" x2="266" y2="86" />
+      <line class="arrow" x1="321" y1="116" x2="321" y2="136" />
+    </g>
+    <text x="1213" y="834" class="t-sub">Token interactions are modeled by multi-head attention for downstream tasks.</text>
+  </svg>
+</body>
+</html>
