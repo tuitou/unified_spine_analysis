@@ -23,6 +23,10 @@ model:
     enabled: true
     hidden_dim: 64
   
+  # Stage1 几何深耦合
+  flow_geo_condition:
+    enabled: true
+  
   # 卡尔曼滤波配置
   kalman:
     enabled: true
@@ -71,12 +75,17 @@ loss:
   
   # 多任务损失
   cobb_weight: 1.0
+  cobb_refined_weight: 0.5
   detection_weight: 1.0
   keypoint_weight: 0.5
   centerline_weight: 0.3
+  geo_inner_weight: 0.05
+  calibration_weight: 0.03
+  fused_cobb_weight: 0.5
   
   # 特性
   use_uncertainty: true
+  use_task_uncertainty_calibration: true
   use_focal_loss: true
   use_huber_loss: true
   huber_delta: 5.0
@@ -85,5 +94,6 @@ loss:
 # 推理配置
 inference:
   device: "cuda"
+  use_fused_cobb_as_final: true
   save_denoised: true
   visualize: false

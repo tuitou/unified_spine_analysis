@@ -180,19 +180,31 @@ class SoftClampling(nn.Module):
 class AffineCouplingLayer(nn.Module):
     """仿射耦合层"""
     
-    def __init__(self, net_class, split_dim: int, clamp: nn.Module, params: dict):
+    def __init__(self, net_class, split_dim: int, clamp: nn.Module, params: dict,
+                 use_geom_condition: bool = False):
         super().__init__()
         self.split_dim = split_dim
         self.clamp = clamp
         self.net = net_class(**params)
+        self.use_geom_condition = use_geom_condition
+        self.geom_proj = None
+        if self.use_geom_condition:
+            out_dim = params['out_channel'] * 2
+            self.geom_proj = nn.Sequential(
+                nn.Linear(3, out_dim),
+                nn.Tanh()
+            )
     
     def forward(self, x: torch.Tensor, c: torch.Tensor = None, 
-                knn_idx: torch.Tensor = None) -> Tuple[torch.Tensor, torch.Tensor]:
+                knn_idx: torch.Tensor = None,
+                geom_cond: torch.Tensor = None) -> Tuple[torch.Tensor, torch.Tensor]:
         # 分割通道
         x1, x2 = x.chunk(2, dim=self.split_dim)
         
         # 计算仿射参数
         params = self.net(x1, knn_idx)
+        if self.use_geom_condition and geom_cond is not None and self.geom_proj is not None:
+            params = params + self.geom_proj(geom_cond)
         s, t = params.chunk(2, dim=self.split_dim)
         s = self.clamp(s)
         
@@ -206,10 +218,13 @@ class AffineCouplingLayer(nn.Module):
         return y, ldj
     
     def inverse(self, y: torch.Tensor, c: torch.Tensor = None, 
-                knn_idx: torch.Tensor = None) -> torch.Tensor:
+                knn_idx: torch.Tensor = None,
+                geom_cond: torch.Tensor = None) -> torch.Tensor:
         y1, y2 = y.chunk(2, dim=self.split_dim)
         
         params = self.net(y1, knn_idx)
+        if self.use_geom_condition and geom_cond is not None and self.geom_proj is not None:
+            params = params + self.geom_proj(geom_cond)
         s, t = params.chunk(2, dim=self.split_dim)
         s = self.clamp(s)
         
@@ -222,7 +237,8 @@ class AffineCouplingLayer(nn.Module):
 class FlowAssembly(nn.Module):
     """Flow 组件（一个完整的 Flow 单元）"""
     
-    def __init__(self, idim: int, hdim: int, layer_id: int, pre_ks: List[int]):
+    def __init__(self, idim: int, hdim: int, layer_id: int, pre_ks: List[int],
+                 use_geom_condition: bool = False):
         super().__init__()
         
         channel1 = idim - idim // 2
@@ -236,44 +252,50 @@ class FlowAssembly(nn.Module):
             self.coupling1 = AffineCouplingLayer(
                 KnnConvUnit, split_dim=2, clamp=SoftClampling(),
                 params={'in_channel': channel1, 'hidden_channel': hdim, 
-                       'out_channel': channel2, 'k': self.k}
+                       'out_channel': channel2, 'k': self.k},
+                use_geom_condition=use_geom_condition
             )
             self.coupling2 = AffineCouplingLayer(
                 LinearUnit, split_dim=2, clamp=SoftClampling(),
                 params={'in_channel': channel1, 'hidden_channel': hdim, 
-                       'out_channel': channel2}
+                       'out_channel': channel2},
+                use_geom_condition=use_geom_condition
             )
         else:
             self.k = None
             self.coupling1 = AffineCouplingLayer(
                 LinearUnit, split_dim=2, clamp=SoftClampling(),
                 params={'in_channel': channel1, 'hidden_channel': hdim, 
-                       'out_channel': channel2, 'batch_norm': True}
+                       'out_channel': channel2, 'batch_norm': True},
+                use_geom_condition=use_geom_condition
             )
             self.coupling2 = AffineCouplingLayer(
                 LinearUnit, split_dim=2, clamp=SoftClampling(),
                 params={'in_channel': channel1, 'hidden_channel': hdim, 
-                       'out_channel': channel2, 'batch_norm': True}
+                       'out_channel': channel2, 'batch_norm': True},
+                use_geom_condition=use_geom_condition
             )
     
-    def forward(self, x: torch.Tensor, knn_idx: torch.Tensor = None) -> Tuple[torch.Tensor, torch.Tensor]:
+    def forward(self, x: torch.Tensor, knn_idx: torch.Tensor = None,
+                geom_cond: torch.Tensor = None) -> Tuple[torch.Tensor, torch.Tensor]:
         # 通道反转
         x = x.flip(dims=[-1])
         
         x, ldj0 = self.actnorm(x)
-        x, ldj1 = self.coupling1(x, knn_idx=knn_idx)
+        x, ldj1 = self.coupling1(x, knn_idx=knn_idx, geom_cond=geom_cond)
         
         # 再次反转
         x = x.flip(dims=[-1])
         
-        x, ldj2 = self.coupling2(x, knn_idx=knn_idx)
+        x, ldj2 = self.coupling2(x, knn_idx=knn_idx, geom_cond=geom_cond)
         
         return x, ldj0 + ldj1 + ldj2
     
-    def inverse(self, z: torch.Tensor, knn_idx: torch.Tensor = None) -> torch.Tensor:
-        z = self.coupling2.inverse(z, knn_idx=knn_idx)
+    def inverse(self, z: torch.Tensor, knn_idx: torch.Tensor = None,
+                geom_cond: torch.Tensor = None) -> torch.Tensor:
+        z = self.coupling2.inverse(z, knn_idx=knn_idx, geom_cond=geom_cond)
         z = z.flip(dims=[-1])
-        z = self.coupling1.inverse(z, knn_idx=knn_idx)
+        z = self.coupling1.inverse(z, knn_idx=knn_idx, geom_cond=geom_cond)
         z = self.actnorm.inverse(z)
         z = z.flip(dims=[-1])
         return z
@@ -330,7 +352,8 @@ class DenoiseFlowBackbone(nn.Module):
                  aug_channel: int = 32,
                  cut_channel: int = 6,
                  hidden_dim: int = 64,
-                 pre_ks: List[int] = [32, 16, 32, 16, 32]):
+                 pre_ks: List[int] = [32, 16, 32, 16, 32],
+                 use_flow_geo_condition: bool = True):
         super().__init__()
         
         self.nflow_module = nflow_module
@@ -339,6 +362,7 @@ class DenoiseFlowBackbone(nn.Module):
         self.cut_channel = cut_channel
         self.disentangle = disentangle
         self.pre_ks = pre_ks
+        self.use_flow_geo_condition = use_flow_geo_condition
         
         # 增广层
         self.augment = AugmentLayer(pc_channel, aug_channel)
@@ -346,7 +370,7 @@ class DenoiseFlowBackbone(nn.Module):
         # Flow 组件
         full_channel = pc_channel + aug_channel
         self.flow_assemblies = nn.ModuleList([
-            FlowAssembly(full_channel, hidden_dim, i, pre_ks)
+            FlowAssembly(full_channel, hidden_dim, i, pre_ks, use_geom_condition=use_flow_geo_condition)
             for i in range(nflow_module)
         ])
         
@@ -366,9 +390,59 @@ class DenoiseFlowBackbone(nn.Module):
             w_init = np.linalg.qr(w_init)[0].astype(np.float32)
             self.channel_mask = nn.Parameter(torch.from_numpy(w_init), requires_grad=True)
     
-    def encode(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, List]:
+    def _build_geom_condition(self, xyz: torch.Tensor) -> torch.Tensor:
+        """构建 Flow 层内几何条件: [y_relative, curvature, continuity]"""
+        B, N, _ = xyz.shape
+        y = xyz[..., 1]
+        y_min = y.min(dim=1, keepdim=True)[0]
+        y_max = y.max(dim=1, keepdim=True)[0]
+        y_rel = (y - y_min) / (y_max - y_min + 1e-6)
+
+        # curvature: 与局部 KNN 均值的偏差
+        _, knn_idx, _ = knn_points(xyz, xyz, K=min(8, N), return_sorted=False)
+        idx_flat = knn_idx.view(B, -1)
+        idx_expanded = idx_flat.unsqueeze(-1).expand(-1, -1, 3)
+        knn_feat = torch.gather(xyz, 1, idx_expanded).view(B, N, -1, 3)
+        local_mean = knn_feat.mean(dim=2)
+        curvature = torch.norm(xyz - local_mean, dim=-1)
+        curvature = curvature / (curvature.mean(dim=1, keepdim=True) + 1e-6)
+
+        # continuity: 邻近点变化幅度（按 y 排序后回填）
+        sort_idx = torch.argsort(y, dim=1)
+        gather_idx = sort_idx.unsqueeze(-1).expand(-1, -1, 3)
+        xyz_sorted = torch.gather(xyz, 1, gather_idx)
+        step = torch.norm(xyz_sorted[:, 1:, :] - xyz_sorted[:, :-1, :], dim=-1)
+        step = torch.cat([step[:, :1], step], dim=1)
+        inv_idx = torch.argsort(sort_idx, dim=1)
+        continuity = torch.gather(step, 1, inv_idx)
+        continuity = continuity / (continuity.mean(dim=1, keepdim=True) + 1e-6)
+
+        return torch.stack([y_rel, curvature, continuity], dim=-1)
+
+    def _compute_inner_geometry_loss(self, z_layers: List[torch.Tensor], xyz: torch.Tensor,
+                                     geom_cond: torch.Tensor) -> torch.Tensor:
+        if len(z_layers) == 0:
+            return torch.tensor(0.0, device=xyz.device)
+        y = xyz[..., 1]
+        sort_idx = torch.argsort(y, dim=1)
+        gather_idx = sort_idx.unsqueeze(-1).expand(-1, -1, 3)
+        xyz_sorted = torch.gather(xyz, 1, gather_idx)
+        base_step = torch.norm(xyz_sorted[:, 1:, :] - xyz_sorted[:, :-1, :], dim=-1).detach()
+
+        geom_sorted = torch.gather(geom_cond, 1, sort_idx.unsqueeze(-1).expand(-1, -1, 3))
+        smooth_weight = torch.exp(-geom_sorted[:, 1:, 2]).detach()
+
+        total = torch.tensor(0.0, device=xyz.device)
+        for z in z_layers:
+            z_sorted = torch.gather(z[..., :3], 1, gather_idx)
+            z_step = torch.norm(z_sorted[:, 1:, :] - z_sorted[:, :-1, :], dim=-1)
+            total = total + (((z_step - base_step) ** 2) * smooth_weight).mean()
+        return total / max(len(z_layers), 1)
+
+    def encode(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, List, List, torch.Tensor]:
         """编码：点云 -> 潜在空间"""
         xyz = x[..., :3]
+        geom_cond = self._build_geom_condition(xyz) if self.use_flow_geo_condition else None
         
         # 增广
         aug_feat, aug_ldj = self.augment(xyz)
@@ -378,6 +452,7 @@ class DenoiseFlowBackbone(nn.Module):
         z = x_aug
         ldj = aug_ldj
         knn_idxes = []
+        z_layers = []
         
         for i, flow in enumerate(self.flow_assemblies):
             if i < len(self.pre_ks):
@@ -386,22 +461,23 @@ class DenoiseFlowBackbone(nn.Module):
                 knn_idx = None
             knn_idxes.append(knn_idx)
             
-            z, flow_ldj = flow(z, knn_idx)
+            z, flow_ldj = flow(z, knn_idx, geom_cond=geom_cond)
             ldj = ldj + flow_ldj
+            z_layers.append(z)
         
-        return z, ldj, knn_idxes
+        return z, ldj, knn_idxes, z_layers, geom_cond
     
-    def decode(self, z: torch.Tensor, knn_idxes: List) -> torch.Tensor:
+    def decode(self, z: torch.Tensor, knn_idxes: List, geom_cond: torch.Tensor = None) -> torch.Tensor:
         """解码：潜在空间 -> 点云"""
         for i, flow in reversed(list(enumerate(self.flow_assemblies))):
             knn_idx = knn_idxes[i] if i < len(knn_idxes) else None
-            z = flow.inverse(z, knn_idx)
+            z = flow.inverse(z, knn_idx, geom_cond=geom_cond)
         
         # 只返回点云坐标
         clean_x = z[..., :self.in_channel]
         return clean_x
     
-    def forward(self, x: torch.Tensor, y: torch.Tensor = None) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    def forward(self, x: torch.Tensor, y: torch.Tensor = None) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """
         去噪前向传播
         
@@ -413,7 +489,7 @@ class DenoiseFlowBackbone(nn.Module):
             去噪后的点云, 负对数似然, 解耦损失
         """
         # 编码
-        z, ldj, knn_idxes = self.encode(x)
+        z, ldj, knn_idxes, z_layers, geom_cond = self.encode(x)
         
         # 计算负对数似然
         # 假设潜在空间为标准正态分布
@@ -435,17 +511,19 @@ class DenoiseFlowBackbone(nn.Module):
         elif self.disentangle == Disentanglement.LCC:
             z_denoised = torch.einsum('ij,bnj->bni', self.channel_mask, z)
             if y is not None:
-                z_clean, _, _ = self.encode(y)
+                z_clean, _, _, _, _ = self.encode(y)
                 disentangle_loss = F.mse_loss(z_denoised, z_clean)
         
         # 解码
-        clean_x = self.decode(z_denoised, knn_idxes)
+        clean_x = self.decode(z_denoised, knn_idxes, geom_cond=geom_cond)
+        geometry_inner_loss = self._compute_inner_geometry_loss(z_layers, xyz=x[..., :3], geom_cond=geom_cond) \
+            if self.use_flow_geo_condition else torch.tensor(0.0, device=x.device)
         
-        return clean_x, nll, disentangle_loss
+        return clean_x, nll, disentangle_loss, geometry_inner_loss
     
     def denoise(self, noisy_pc: torch.Tensor) -> torch.Tensor:
         """简化的去噪接口"""
-        clean_pc, _, _ = self(noisy_pc)
+        clean_pc, _, _, _ = self(noisy_pc)
         return clean_pc
 
 
@@ -781,8 +859,11 @@ class SpineAwareDiffusionOperator(nn.Module):
         # 协方差矩阵
         cov = torch.matmul(centered.transpose(-1, -2), centered) / 16
         
-        # 特征值分解
-        eigenvalues, eigenvectors = torch.linalg.eigh(cov)
+        # 特征值分解（AMP 下 eigh 不支持 Half/BFloat16，先转 float32 计算再转回）
+        eigenvalues, eigenvectors = torch.linalg.eigh(cov.float())
+        if eigenvalues.dtype != points.dtype:
+            eigenvalues = eigenvalues.to(points.dtype)
+            eigenvectors = eigenvectors.to(points.dtype)
         normals = eigenvectors[..., 0]  # 最小特征值对应的特征向量
         
         # 估计曲率（特征值比）
@@ -1037,11 +1118,13 @@ class MultiTaskHead(nn.Module):
     """
 
     def __init__(self, embed_dim: int = 384, num_group: int = 64,
-                 use_uncertainty: bool = True):
+                 use_uncertainty: bool = True,
+                 use_task_calibration: bool = True):
         super().__init__()
         self.embed_dim = embed_dim
         self.num_group = num_group
         self.use_uncertainty = use_uncertainty
+        self.use_task_calibration = use_task_calibration
 
         # 共享特征层
         self.shared = nn.Sequential(
@@ -1079,11 +1162,17 @@ class MultiTaskHead(nn.Module):
             self.uncertainty_fusion = UncertaintyFusion(feat_dim=256, num_tasks=4)
 
             # Cobb 角精化头（基于融合后的 final feature）
-            self.cobb_refined_head = nn.Sequential(
+            self.cobb_fused_head = nn.Sequential(
                 nn.Linear(256, 64),
                 nn.ReLU(inplace=True),
                 nn.Linear(64, 1)
             )
+            self.cobb_refined_head = self.cobb_fused_head
+            if self.use_task_calibration:
+                self.log_temp_cobb = nn.Parameter(torch.zeros(1))
+                self.log_temp_vert = nn.Parameter(torch.zeros(1))
+                self.log_temp_kpt = nn.Parameter(torch.zeros(1))
+                self.log_temp_cl = nn.Parameter(torch.zeros(1))
 
         # 端椎检测（4类：0=正常, 1=上端椎, 2=下端椎, 3=顶椎）
         self.vertebrae_head = nn.Sequential(
@@ -1133,6 +1222,10 @@ class MultiTaskHead(nn.Module):
         outputs['centerline_points'] = self.centerline_head(patch_tokens)
 
         if self.use_uncertainty:
+            def _calibrate_uncertainty(u: torch.Tensor, log_temp: torch.Tensor) -> torch.Tensor:
+                temp = F.softplus(log_temp) + 1e-4
+                return u * temp
+
             # 各任务不确定性
             u_cobb = self.cobb_uncertainty(shared_feat)                           # (B, 1)
             u_vert = self.vertebrae_uncertainty(shared_feat)                      # (B, 1)
@@ -1144,9 +1237,23 @@ class MultiTaskHead(nn.Module):
             outputs['uncertainty_keypoint'] = u_kpt
             outputs['uncertainty_centerline'] = u_cl
 
+            if self.use_task_calibration:
+                u_cobb_cal = _calibrate_uncertainty(u_cobb, self.log_temp_cobb)
+                u_vert_cal = _calibrate_uncertainty(u_vert, self.log_temp_vert)
+                u_kpt_cal = _calibrate_uncertainty(u_kpt, self.log_temp_kpt)
+                u_cl_cal = _calibrate_uncertainty(u_cl, self.log_temp_cl)
+            else:
+                u_cobb_cal, u_vert_cal, u_kpt_cal, u_cl_cal = u_cobb, u_vert, u_kpt, u_cl
+
+            outputs['uncertainty_cobb_cal'] = u_cobb_cal
+            outputs['uncertainty_vertebrae_cal'] = u_vert_cal
+            outputs['uncertainty_keypoint_cal'] = u_kpt_cal
+            outputs['uncertainty_centerline_cal'] = u_cl_cal
+
             # Uncertainty-Fusion → 精化 Cobb 角
-            final_feat = self.uncertainty_fusion(shared_feat, [u_cobb, u_vert, u_kpt, u_cl])
-            outputs['cobb_angle_refined'] = self.cobb_refined_head(final_feat)
+            final_feat = self.uncertainty_fusion(shared_feat, [u_cobb_cal, u_vert_cal, u_kpt_cal, u_cl_cal])
+            outputs['cobb_angle_fused'] = self.cobb_fused_head(final_feat)
+            outputs['cobb_angle_refined'] = outputs['cobb_angle_fused']
             outputs['final_feature'] = final_feat
 
         return outputs
@@ -1186,13 +1293,17 @@ class UnifiedSpineAnalysisModel(nn.Module):
         self.use_longitudinal_fps = config.get('use_longitudinal_fps', True)
         self.use_geometry_constraint = config.get('use_geometry_constraint', True)
         self.use_uncertainty_fusion = config.get('use_uncertainty_fusion', True)
+        self.use_flow_geo_condition = config.get('use_flow_geo_condition', True)
+        self.use_task_uncertainty_calibration = config.get('use_task_uncertainty_calibration', True)
+        self.use_fused_cobb_as_final = config.get('use_fused_cobb_as_final', True)
 
         # 1. PD-Flow 去噪骨干
         if self.use_denoising:
             self.deflow = DenoiseFlowBackbone(
                 disentangle=Disentanglement.LCC,
                 nflow_module=config.get('nflow_module', 8),
-                aug_channel=config.get('aug_channel', 32)
+                aug_channel=config.get('aug_channel', 32),
+                use_flow_geo_condition=self.use_flow_geo_condition
             )
 
         # 2. PointDif Transformer 编码器（含纵向感知FPS开关）
@@ -1218,7 +1329,8 @@ class UnifiedSpineAnalysisModel(nn.Module):
         self.output_head = MultiTaskHead(
             embed_dim=self.embed_dim,
             num_group=self.num_group,
-            use_uncertainty=True
+            use_uncertainty=True,
+            use_task_calibration=self.use_task_uncertainty_calibration
         )
     
     def forward(self, pts: torch.Tensor, 
@@ -1241,9 +1353,11 @@ class UnifiedSpineAnalysisModel(nn.Module):
 
         # 1. 点云去噪 (Stage 1: Flow-based denoising)
         if self.use_denoising:
-            denoised_pts, nll, disentangle_loss = self.deflow(pts, clean_pts)
+            denoised_pts, nll, disentangle_loss, geometry_inner_loss = self.deflow(pts, clean_pts)
             outputs['nll'] = nll
             outputs['disentangle_loss'] = disentangle_loss
+            if training:
+                outputs['geometry_inner_loss'] = geometry_inner_loss
 
             # Stage 1 → Stage 2-3 过渡：卡尔曼平滑
             if self.use_kalman:
@@ -1281,7 +1395,12 @@ class UnifiedSpineAnalysisModel(nn.Module):
         # 若关闭 uncertainty_fusion，将 refined 输出移除，避免 loss 计入
         if not self.use_uncertainty_fusion and 'cobb_angle_refined' in task_outputs:
             task_outputs.pop('cobb_angle_refined', None)
+            task_outputs.pop('cobb_angle_fused', None)
             task_outputs.pop('final_feature', None)
+        if self.use_fused_cobb_as_final and 'cobb_angle_fused' in task_outputs:
+            task_outputs['cobb_angle_final'] = task_outputs['cobb_angle_fused']
+        else:
+            task_outputs['cobb_angle_final'] = task_outputs['cobb_angle']
         outputs.update(task_outputs)
 
         return outputs
@@ -1300,7 +1419,7 @@ class UnifiedSpineAnalysisModel(nn.Module):
         with torch.no_grad():
             outputs = self.forward(pts, training=False)
         return {
-            'cobb_angle': outputs['cobb_angle'],
+            'cobb_angle': outputs.get('cobb_angle_final', outputs['cobb_angle']),
             'uncertainty': outputs.get('uncertainty'),
             'end_vertebrae_logits': outputs['end_vertebrae_logits'],
             'centerline_points': outputs['centerline_points']

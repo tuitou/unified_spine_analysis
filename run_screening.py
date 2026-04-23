@@ -18,7 +18,7 @@ from inference import SpineAnalyzer
 def main():
     parser = argparse.ArgumentParser(description='脊柱侧弯筛查')
     parser.add_argument('--input', type=str, 
-                        default='/group/public_datasets/liubohan/projects/pointdif/spine data/天津筛查数据/天津数据汇总（整理版）/点云汇总(old)/stand/补充',
+                        default='/group/public_datasets/liubohan/code/dev-unified_spine_analysis/unified_spine_analysis/data/point_clouds',
                         help='点云文件或目录')
     parser.add_argument('--checkpoint', type=str, 
                         default=os.path.join(os.path.dirname(__file__), 'quick_model.pth'),

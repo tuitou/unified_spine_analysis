@@ -242,6 +242,11 @@ def train(args):
     # 设置设备
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f"Using device: {device}")
+
+    if not args.train_list or not args.val_list:
+        raise RuntimeError("train/val 模式必须提供真实标签列表 --train_list 和 --val_list。")
+    if not os.path.isfile(args.train_list) or not os.path.isfile(args.val_list):
+        raise FileNotFoundError("train_list 或 val_list 文件不存在，请检查路径。")
     
     # 创建输出目录
     timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
@@ -271,6 +276,9 @@ def train(args):
         'use_denoising': args.use_denoising,
         'use_spine_aware': args.use_spine_aware,
         'use_kalman': args.use_kalman,
+        'use_flow_geo_condition': args.use_flow_geo_condition,
+        'use_task_uncertainty_calibration': args.use_task_uncertainty_calibration,
+        'use_fused_cobb_as_final': args.use_fused_cobb_as_final,
         'nflow_module': args.nflow_module,
         'aug_channel': args.aug_channel,
         'mask_ratio': args.mask_ratio
@@ -330,10 +338,14 @@ def train(args):
         use_uncertainty=args.use_uncertainty,
         use_focal_loss=args.use_focal_loss,
         use_huber_loss=args.use_huber_loss,
+        use_task_uncertainty_calibration=args.use_task_uncertainty_calibration,
         cobb_weight=args.cobb_weight,
         detection_weight=args.detection_weight,
         keypoint_weight=args.keypoint_weight,
-        centerline_weight=args.centerline_weight
+        centerline_weight=args.centerline_weight,
+        geo_inner_weight=args.geo_inner_weight,
+        calibration_weight=args.calibration_weight,
+        fused_cobb_weight=args.fused_cobb_weight
     )
     
     # 创建优化器
@@ -429,6 +441,9 @@ def pretrain_denoising(args):
         'use_denoising': True,
         'use_spine_aware': False,
         'use_kalman': args.use_kalman,
+        'use_flow_geo_condition': args.use_flow_geo_condition,
+        'use_task_uncertainty_calibration': args.use_task_uncertainty_calibration,
+        'use_fused_cobb_as_final': args.use_fused_cobb_as_final,
         'nflow_module': args.nflow_module
     }
     
@@ -507,9 +522,24 @@ def main():
     parser = argparse.ArgumentParser(description='统一脊柱侧弯分析模型训练')
     
     # 数据参数
-    parser.add_argument('--data_root', type=str, required=True, help='数据根目录')
-    parser.add_argument('--train_list', type=str, help='训练数据列表')
-    parser.add_argument('--val_list', type=str, help='验证数据列表')
+    parser.add_argument(
+        '--data_root',
+        type=str,
+        default='/group/public_datasets/liubohan/code/dev-unified_spine_analysis/unified_spine_analysis/data',
+        help='数据根目录'
+    )
+    parser.add_argument(
+        '--train_list',
+        type=str,
+        default='/group/public_datasets/liubohan/code/dev-unified_spine_analysis/unified_spine_analysis/data/splits/train_real_labels.json',
+        help='训练数据列表'
+    )
+    parser.add_argument(
+        '--val_list',
+        type=str,
+        default='/group/public_datasets/liubohan/code/dev-unified_spine_analysis/unified_spine_analysis/data/splits/val_real_labels.json',
+        help='验证数据列表'
+    )
     parser.add_argument('--h5_path', type=str, help='H5数据路径')
     parser.add_argument('--output_dir', type=str, default='./outputs', help='输出目录')
     
@@ -531,6 +561,9 @@ def main():
     parser.add_argument('--use_uncertainty', action='store_true', default=True, help='使用不确定性估计')
     parser.add_argument('--use_focal_loss', action='store_true', default=True, help='使用Focal Loss')
     parser.add_argument('--use_huber_loss', action='store_true', default=True, help='使用Huber Loss')
+    parser.add_argument('--use_flow_geo_condition', action='store_true', default=True, help='Stage1中在Flow层内使用几何条件')
+    parser.add_argument('--use_task_uncertainty_calibration', action='store_true', default=True, help='启用Stage3多任务不确定性校准')
+    parser.add_argument('--use_fused_cobb_as_final', action='store_true', default=True, help='将融合Cobb作为最终Cobb输出')
     
     # 损失权重
     parser.add_argument('--loss_type', type=str, default='unified', choices=['unified', 'denoise', 'cobb'])
@@ -538,6 +571,9 @@ def main():
     parser.add_argument('--detection_weight', type=float, default=1.0)
     parser.add_argument('--keypoint_weight', type=float, default=0.5)
     parser.add_argument('--centerline_weight', type=float, default=0.3)
+    parser.add_argument('--geo_inner_weight', type=float, default=0.05, help='Stage1层内几何损失权重')
+    parser.add_argument('--calibration_weight', type=float, default=0.03, help='Stage3不确定性校准损失权重')
+    parser.add_argument('--fused_cobb_weight', type=float, default=0.5, help='融合Cobb监督损失权重')
     
     # 训练参数
     parser.add_argument('--epochs', type=int, default=100, help='训练轮数')

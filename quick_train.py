@@ -8,6 +8,7 @@ import sys
 import time
 import json
 import random
+from contextlib import nullcontext
 import numpy as np
 import torch
 import torch.nn as nn
@@ -32,7 +33,7 @@ from utils.asymmetry_utils import compute_asymmetry_index, cobb_from_asymmetry
 
 CONFIG = {
     # 数据配置
-    'data_root': '/group/public_datasets/liubohan/projects/pointdif/spine data',
+    'data_root': '/group/public_datasets/liubohan/code/dev-unified_spine_analysis/unified_spine_analysis/data',
     'num_samples': 1500,  # 增加样本数
     'num_points': 1024,   # 适中点数
     'train_ratio': 0.85,
@@ -46,6 +47,9 @@ CONFIG = {
     'use_denoising': True,
     'use_spine_aware': True,
     'use_kalman': True,
+    'use_flow_geo_condition': True,
+    'use_task_uncertainty_calibration': True,
+    'use_fused_cobb_as_final': True,
     'nflow_module': 4,
     'aug_channel': 16,
     
@@ -253,7 +257,13 @@ class QuickSpineDataset(Dataset):
 
 # ==================== 训练函数 ====================
 
-def train_epoch(model, dataloader, optimizer, device):
+def _autocast_context(device: torch.device, use_amp: bool):
+    if use_amp and device.type == 'cuda':
+        return torch.amp.autocast(device_type='cuda', dtype=torch.bfloat16)
+    return nullcontext()
+
+
+def train_epoch(model, dataloader, optimizer, device, use_amp: bool = False, scaler=None):
     """训练一个 epoch"""
     model.train()
     total_loss = 0
@@ -261,102 +271,108 @@ def train_epoch(model, dataloader, optimizer, device):
     num_batches = 0
     
     for batch in dataloader:
-        noisy_pts = batch['noisy_points'].to(device)
-        clean_pts = batch['clean_points'].to(device)
-        targets = {k: v.to(device) for k, v in batch['targets'].items()}
+        noisy_pts = batch['noisy_points'].to(device, non_blocking=True)
+        clean_pts = batch['clean_points'].to(device, non_blocking=True)
+        targets = {k: v.to(device, non_blocking=True) for k, v in batch['targets'].items()}
         
-        optimizer.zero_grad()
+        optimizer.zero_grad(set_to_none=True)
         
-        # 前向传播
-        outputs = model(noisy_pts, clean_pts, targets=targets, training=True)
-        
-        # 计算损失
-        loss = 0
-        
-        # Cobb 角损失（小 delta 收紧误差，利于 MAE <2°）
-        pred_cobb = outputs['cobb_angle'].squeeze(-1)
-        true_cobb = targets['cobb_angle'].squeeze(-1)
-        if CONFIG.get('use_uncertainty_heteroscedastic', False) and 'uncertainty' in outputs:
-            sigma_sq = outputs['uncertainty'].squeeze(-1).clamp(min=1e-4) + 1e-6
-            cobb_loss = (0.5 * (pred_cobb - true_cobb) ** 2 / sigma_sq + 0.5 * torch.log(sigma_sq)).mean()
-        else:
-            delta = CONFIG.get('cobb_huber_delta', 2.0)
-            cobb_loss = nn.functional.huber_loss(pred_cobb, true_cobb, delta=delta)
-        loss = loss + cobb_loss
-        
-        # 几何约束（脊柱点云具有几何结构，预测侧弯需满足几何约束以降低 MAE）
-        cobb_geom = None
-        if 'centerline_points' in outputs:
-            cobb_geom = compute_cobb_from_centerline_torch(outputs['centerline_points'])
-            if cobb_geom.shape[0] == pred_cobb.shape[0]:
-                # 1）几何监督：中心线隐含的 Cobb 与真实 Cobb 一致，直接约束几何结构
-                if CONFIG.get('geom_sup_weight', 0) > 0:
-                    geom_sup_loss = nn.functional.mse_loss(cobb_geom, true_cobb)
-                    loss = loss + CONFIG['geom_sup_weight'] * geom_sup_loss
-                # 2）几何一致性：回归头与几何 Cobb 一致，避免两路预测冲突
-                if CONFIG.get('geom_consist_weight', 0) > 0:
-                    consist_loss = nn.functional.mse_loss(pred_cobb, cobb_geom)
-                    loss = loss + CONFIG['geom_consist_weight'] * consist_loss
-        
-        # 不确定性对齐：让 uncertainty 反映 pred_cobb 与 cobb_geom 的差异，便于推理时融合
-        if CONFIG.get('use_uncertainty_align', False) and cobb_geom is not None and 'uncertainty' in outputs:
-            unc = outputs['uncertainty'].squeeze(-1).clamp(0.0, 10.0)
-            target_unc = (pred_cobb - cobb_geom).abs().detach()
-            loss = loss + CONFIG.get('uncertainty_align_weight', 0.05) * nn.functional.mse_loss(unc, target_unc)
-        
-        # 关键点 + 端椎软权重 得到的 Cobb 与真实/回归一致（需 patch 数与 center 一致，训练时 mask 会导致 shape 不一致则跳过）
-        if CONFIG.get('use_keypoint_cobb', False) and 'center' in outputs and 'keypoint_offsets' in outputs and 'end_vertebrae_logits' in outputs:
-            if outputs['keypoint_offsets'].shape[1] == outputs['center'].shape[1]:
-                cobb_kp, valid = compute_cobb_from_keypoints_torch_soft(
-                    outputs['center'], outputs['keypoint_offsets'], outputs['end_vertebrae_logits']
-                )
-                if valid.any():
-                    cobb_kp_v = cobb_kp[valid].flatten()
-                    true_v = true_cobb[valid].flatten()
-                    pred_v = pred_cobb[valid].flatten()
-                    loss = loss + CONFIG.get('keypoint_cobb_weight', 0.1) * (
-                        nn.functional.mse_loss(cobb_kp_v, true_v) +
-                        nn.functional.mse_loss(cobb_kp_v, pred_v)
-                    )
-        
-        # 关键点与中心线一致（同样需 shape 一致时才计算）
-        if CONFIG.get('use_keypoint_centerline_consist', False) and 'center' in outputs and 'keypoint_offsets' in outputs and 'centerline_points' in outputs:
-            if outputs['keypoint_offsets'].shape[1] == outputs['center'].shape[1] == outputs['centerline_points'].shape[1]:
-                keypoints = outputs['center'] + outputs['keypoint_offsets']
-                loss = loss + CONFIG.get('keypoint_centerline_consist_weight', 0.05) * nn.functional.mse_loss(keypoints, outputs['centerline_points'])
-        
-        # 不对称指数约束：回归 Cobb 与「体表不对称指数→Cobb」一致（非可微，仅约束 pred_cobb）
-        if CONFIG.get('use_asymmetry_constraint', False) and CONFIG.get('asymmetry_weight', 0) > 0:
-            cal = CONFIG.get('asymmetry_calibration') or {}
-            slope = cal.get('slope', 4.0)
-            intercept = cal.get('intercept', 6.0)
-            clean_np = clean_pts.detach().cpu().numpy()
-            B = clean_np.shape[0]
-            valid_idx, cobb_asym_list = [], []
-            for b in range(B):
-                A = compute_asymmetry_index(clean_np[b])
-                if A is not None:
-                    valid_idx.append(b)
-                    cobb_asym_list.append(cobb_from_asymmetry(A, slope, intercept))
-            if len(cobb_asym_list) > 0:
-                cobb_asym = torch.tensor(cobb_asym_list, dtype=pred_cobb.dtype, device=pred_cobb.device)
-                loss = loss + CONFIG['asymmetry_weight'] * nn.functional.mse_loss(pred_cobb[valid_idx], cobb_asym)
+        with _autocast_context(device, use_amp):
+            outputs = model(noisy_pts, clean_pts, targets=targets, training=True)
 
-        # 去噪损失（权重降低，突出 Cobb）
-        if 'denoised_points' in outputs:
-            denoised = outputs['denoised_points']
-            diff = denoised - clean_pts
-            recon_loss = (diff ** 2).sum(dim=-1).mean()
-            loss = loss + CONFIG.get('recon_weight', 0.02) * recon_loss
-        
-        # NLL 损失（轻量）
-        if 'nll' in outputs:
-            loss = loss + 0.005 * outputs['nll']
-        
-        # 反向传播
-        loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        optimizer.step()
+            # 计算损失
+            loss = 0
+
+            # Cobb 角损失（小 delta 收紧误差，利于 MAE <2°）
+            pred_cobb = outputs['cobb_angle'].squeeze(-1)
+            true_cobb = targets['cobb_angle'].squeeze(-1)
+            if CONFIG.get('use_uncertainty_heteroscedastic', False) and 'uncertainty' in outputs:
+                sigma_sq = outputs['uncertainty'].squeeze(-1).clamp(min=1e-4) + 1e-6
+                cobb_loss = (0.5 * (pred_cobb - true_cobb) ** 2 / sigma_sq + 0.5 * torch.log(sigma_sq)).mean()
+            else:
+                delta = CONFIG.get('cobb_huber_delta', 2.0)
+                cobb_loss = nn.functional.huber_loss(pred_cobb, true_cobb, delta=delta)
+            loss = loss + cobb_loss
+
+            # 几何约束（脊柱点云具有几何结构，预测侧弯需满足几何约束以降低 MAE）
+            cobb_geom = None
+            if 'centerline_points' in outputs:
+                cobb_geom = compute_cobb_from_centerline_torch(outputs['centerline_points'])
+                if cobb_geom.shape[0] == pred_cobb.shape[0]:
+                    # 1）几何监督：中心线隐含的 Cobb 与真实 Cobb 一致，直接约束几何结构
+                    if CONFIG.get('geom_sup_weight', 0) > 0:
+                        geom_sup_loss = nn.functional.mse_loss(cobb_geom, true_cobb)
+                        loss = loss + CONFIG['geom_sup_weight'] * geom_sup_loss
+                    # 2）几何一致性：回归头与几何 Cobb 一致，避免两路预测冲突
+                    if CONFIG.get('geom_consist_weight', 0) > 0:
+                        consist_loss = nn.functional.mse_loss(pred_cobb, cobb_geom)
+                        loss = loss + CONFIG['geom_consist_weight'] * consist_loss
+
+            # 不确定性对齐：让 uncertainty 反映 pred_cobb 与 cobb_geom 的差异，便于推理时融合
+            if CONFIG.get('use_uncertainty_align', False) and cobb_geom is not None and 'uncertainty' in outputs:
+                unc = outputs['uncertainty'].squeeze(-1).clamp(0.0, 10.0)
+                target_unc = (pred_cobb - cobb_geom).abs().detach()
+                loss = loss + CONFIG.get('uncertainty_align_weight', 0.05) * nn.functional.mse_loss(unc, target_unc)
+
+            # 关键点 + 端椎软权重 得到的 Cobb 与真实/回归一致（需 patch 数与 center 一致，训练时 mask 会导致 shape 不一致则跳过）
+            if CONFIG.get('use_keypoint_cobb', False) and 'center' in outputs and 'keypoint_offsets' in outputs and 'end_vertebrae_logits' in outputs:
+                if outputs['keypoint_offsets'].shape[1] == outputs['center'].shape[1]:
+                    cobb_kp, valid = compute_cobb_from_keypoints_torch_soft(
+                        outputs['center'], outputs['keypoint_offsets'], outputs['end_vertebrae_logits']
+                    )
+                    if valid.any():
+                        cobb_kp_v = cobb_kp[valid].flatten()
+                        true_v = true_cobb[valid].flatten()
+                        pred_v = pred_cobb[valid].flatten()
+                        loss = loss + CONFIG.get('keypoint_cobb_weight', 0.1) * (
+                            nn.functional.mse_loss(cobb_kp_v, true_v) +
+                            nn.functional.mse_loss(cobb_kp_v, pred_v)
+                        )
+
+            # 关键点与中心线一致（同样需 shape 一致时才计算）
+            if CONFIG.get('use_keypoint_centerline_consist', False) and 'center' in outputs and 'keypoint_offsets' in outputs and 'centerline_points' in outputs:
+                if outputs['keypoint_offsets'].shape[1] == outputs['center'].shape[1] == outputs['centerline_points'].shape[1]:
+                    keypoints = outputs['center'] + outputs['keypoint_offsets']
+                    loss = loss + CONFIG.get('keypoint_centerline_consist_weight', 0.05) * nn.functional.mse_loss(keypoints, outputs['centerline_points'])
+
+            # 不对称指数约束：回归 Cobb 与「体表不对称指数→Cobb」一致（非可微，仅约束 pred_cobb）
+            if CONFIG.get('use_asymmetry_constraint', False) and CONFIG.get('asymmetry_weight', 0) > 0:
+                cal = CONFIG.get('asymmetry_calibration') or {}
+                slope = cal.get('slope', 4.0)
+                intercept = cal.get('intercept', 6.0)
+                clean_np = clean_pts.detach().float().cpu().numpy()
+                B = clean_np.shape[0]
+                valid_idx, cobb_asym_list = [], []
+                for b in range(B):
+                    A = compute_asymmetry_index(clean_np[b])
+                    if A is not None:
+                        valid_idx.append(b)
+                        cobb_asym_list.append(cobb_from_asymmetry(A, slope, intercept))
+                if len(cobb_asym_list) > 0:
+                    cobb_asym = torch.tensor(cobb_asym_list, dtype=pred_cobb.dtype, device=pred_cobb.device)
+                    loss = loss + CONFIG['asymmetry_weight'] * nn.functional.mse_loss(pred_cobb[valid_idx], cobb_asym)
+
+            # 去噪损失（权重降低，突出 Cobb）
+            if 'denoised_points' in outputs:
+                denoised = outputs['denoised_points']
+                diff = denoised - clean_pts
+                recon_loss = (diff ** 2).sum(dim=-1).mean()
+                loss = loss + CONFIG.get('recon_weight', 0.02) * recon_loss
+
+            # NLL 损失（轻量）
+            if 'nll' in outputs:
+                loss = loss + 0.005 * outputs['nll']
+
+        if scaler is not None and use_amp:
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            scaler.step(optimizer)
+            scaler.update()
+        else:
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
         
         # 统计
         total_loss += loss.item()
@@ -367,7 +383,7 @@ def train_epoch(model, dataloader, optimizer, device):
     return total_loss / num_batches, total_cobb_mae / num_batches
 
 
-def validate(model, dataloader, device):
+def validate(model, dataloader, device, use_amp: bool = False):
     """验证；若开启 use_geom_fusion_val 则用几何融合 Cobb 算 MAE（与推理一致）"""
     model.eval()
     total_cobb_mae = 0
@@ -377,11 +393,12 @@ def validate(model, dataloader, device):
     
     with torch.no_grad():
         for batch in dataloader:
-            noisy_pts = batch['noisy_points'].to(device)
-            clean_pts = batch['clean_points'].to(device)
-            targets = {k: v.to(device) for k, v in batch['targets'].items()}
-            
-            outputs = model(noisy_pts, clean_pts, training=False)
+            noisy_pts = batch['noisy_points'].to(device, non_blocking=True)
+            clean_pts = batch['clean_points'].to(device, non_blocking=True)
+            targets = {k: v.to(device, non_blocking=True) for k, v in batch['targets'].items()}
+
+            with _autocast_context(device, use_amp):
+                outputs = model(noisy_pts, clean_pts, training=False)
             
             pred_cobb = outputs['cobb_angle'].squeeze(-1)
             true_cobb = targets['cobb_angle'].squeeze(-1)
@@ -416,9 +433,12 @@ def main():
     import argparse
     parser = argparse.ArgumentParser(description='统一脊柱分析模型训练（支持真实Cobb标签）')
     parser.add_argument('--data_root', type=str, default=CONFIG['data_root'], help='数据根目录')
-    parser.add_argument('--train_list', type=str, default=None, 
+    parser.add_argument('--train_list', type=str,
+                        default='/group/public_datasets/liubohan/code/dev-unified_spine_analysis/unified_spine_analysis/data/splits/train_real_labels.json',
                         help='训练集 JSON（每项含 point_cloud, cobb_angle），使用真实标签')
-    parser.add_argument('--val_list', type=str, default=None, help='验证集 JSON')
+    parser.add_argument('--val_list', type=str,
+                        default='/group/public_datasets/liubohan/code/dev-unified_spine_analysis/unified_spine_analysis/data/splits/val_real_labels.json',
+                        help='验证集 JSON')
     parser.add_argument('--num_epochs', type=int, default=CONFIG['num_epochs'])
     parser.add_argument('--batch_size', type=int, default=CONFIG['batch_size'])
     parser.add_argument('--lr', type=float, default=CONFIG['lr'])
@@ -426,6 +446,14 @@ def main():
     parser.add_argument('--target_mae', type=float, default=None, help='达到该验证 MAE 可提前结束（如 2.0）')
     parser.add_argument('--max_train', type=int, default=None, help='最多使用的训练样本数（快速验证时减小）')
     parser.add_argument('--max_val', type=int, default=None, help='最多使用的验证样本数')
+    parser.add_argument('--num_workers', type=int, default=4, help='DataLoader worker 数（建议 4-8）')
+    parser.add_argument('--prefetch_factor', type=int, default=2, help='DataLoader 预取因子（num_workers>0 时生效）')
+    parser.add_argument('--pin_memory', dest='pin_memory', action='store_true', help='启用 pin_memory（CUDA 推荐）')
+    parser.add_argument('--no_pin_memory', dest='pin_memory', action='store_false', help='禁用 pin_memory')
+    parser.set_defaults(pin_memory=None)
+    parser.add_argument('--amp', dest='amp', action='store_true', help='启用 AMP 混合精度（CUDA 默认推荐）')
+    parser.add_argument('--no_amp', dest='amp', action='store_false', help='禁用 AMP 混合精度')
+    parser.set_defaults(amp=None)
     parser.add_argument('--quick', action='store_true', help='快速验证：少数据、少 epoch、短 patience')
     parser.add_argument('--no_extra_geom', action='store_true', help='关闭端椎/关键点/不确定性/不对称指数几何约束（仅用 cobb+centerline 做对比）')
     parser.add_argument('--no_asymmetry', action='store_true', help='仅关闭不对称指数约束（其它几何约束保留）')
@@ -466,49 +494,49 @@ def main():
     print("=" * 60)
     
     device = torch.device(CONFIG['device'])
+    use_amp = (args.amp if args.amp is not None else True) and device.type == 'cuda'
+    pin_memory = (args.pin_memory if args.pin_memory is not None else device.type == 'cuda')
+    num_workers = max(0, args.num_workers)
+    if num_workers == 0:
+        prefetch_factor = None
+    else:
+        prefetch_factor = max(2, args.prefetch_factor)
+    if device.type == 'cuda':
+        torch.backends.cudnn.benchmark = True
+        if hasattr(torch, 'set_float32_matmul_precision'):
+            torch.set_float32_matmul_precision('high')
+
     print(f"\n设备: {device}")
     if device.type == 'cuda':
         print(f"GPU: {torch.cuda.get_device_name(0)}")
+    print(
+        f"加速配置: amp={use_amp}, num_workers={num_workers}, "
+        f"pin_memory={pin_memory}, prefetch_factor={prefetch_factor}"
+    )
     
     data_root = CONFIG['data_root']
     use_real_labels = False
-    
-    # 1. 加载数据：优先使用真实标签列表
-    if args.train_list and os.path.isfile(args.train_list) and args.val_list and os.path.isfile(args.val_list):
-        print("\n[1/4] 使用真实 Cobb 角标签...")
-        with open(args.train_list, 'r', encoding='utf-8') as f:
-            train_data_list = json.load(f)
-        with open(args.val_list, 'r', encoding='utf-8') as f:
-            val_data_list = json.load(f)
-        # 确保路径相对于 data_root
-        train_data_list = [{'point_cloud': x['point_cloud'], 'cobb_angle': float(x['cobb_angle'])} for x in train_data_list]
-        val_data_list = [{'point_cloud': x['point_cloud'], 'cobb_angle': float(x['cobb_angle'])} for x in val_data_list]
-        if args.max_train is not None and len(train_data_list) > args.max_train:
-            train_data_list = train_data_list[: args.max_train]
-            print(f"  训练集截断为: {len(train_data_list)} 条")
-        if args.max_val is not None and len(val_data_list) > args.max_val:
-            val_data_list = val_data_list[: args.max_val]
-            print(f"  验证集截断为: {len(val_data_list)} 条")
-        use_real_labels = True
-        print(f"  训练集: {len(train_data_list)} 条（真实标签）, 验证集: {len(val_data_list)} 条")
-    else:
-        print("\n[1/4] 扫描数据文件（使用合成标签，精度上限较低）...")
-        ply_pattern = os.path.join(data_root, "**/*.ply")
-        all_ply_files = glob.glob(ply_pattern, recursive=True)
-        print(f"  找到 {len(all_ply_files)} 个 PLY 文件")
-        num_samples = min(CONFIG['num_samples'], len(all_ply_files))
-        if args.max_train is not None:
-            num_samples = min(num_samples, args.max_train + (args.max_val or 0))
-        selected_files = random.sample(all_ply_files, num_samples)
-        random.shuffle(selected_files)
-        split_idx = int(len(selected_files) * CONFIG['train_ratio'])
-        train_files = selected_files[:split_idx]
-        val_files = selected_files[split_idx:]
-        if args.max_train is not None and len(train_files) > args.max_train:
-            train_files = train_files[: args.max_train]
-        if args.max_val is not None and len(val_files) > args.max_val:
-            val_files = val_files[: args.max_val]
-        print(f"  训练集: {len(train_files)}, 验证集: {len(val_files)}")
+    if not (args.train_list and os.path.isfile(args.train_list) and args.val_list and os.path.isfile(args.val_list)):
+        raise RuntimeError(
+            "必须提供真实标签列表 train_list/val_list，当前脚本已禁用合成数据模式。"
+        )
+
+    # 1. 加载数据：仅使用真实标签列表
+    print("\n[1/4] 使用真实 Cobb 角标签...")
+    with open(args.train_list, 'r', encoding='utf-8') as f:
+        train_data_list = json.load(f)
+    with open(args.val_list, 'r', encoding='utf-8') as f:
+        val_data_list = json.load(f)
+    train_data_list = [{'point_cloud': x['point_cloud'], 'cobb_angle': float(x['cobb_angle'])} for x in train_data_list]
+    val_data_list = [{'point_cloud': x['point_cloud'], 'cobb_angle': float(x['cobb_angle'])} for x in val_data_list]
+    if args.max_train is not None and len(train_data_list) > args.max_train:
+        train_data_list = train_data_list[: args.max_train]
+        print(f"  训练集截断为: {len(train_data_list)} 条")
+    if args.max_val is not None and len(val_data_list) > args.max_val:
+        val_data_list = val_data_list[: args.max_val]
+        print(f"  验证集截断为: {len(val_data_list)} 条")
+    use_real_labels = True
+    print(f"  训练集: {len(train_data_list)} 条（真实标签）, 验证集: {len(val_data_list)} 条")
     
     # 2. 创建数据加载器
     print("\n[2/4] 创建数据加载器...")
@@ -541,20 +569,26 @@ def main():
             augment=False
         )
     
-    train_loader = DataLoader(
-        train_dataset, 
-        batch_size=CONFIG['batch_size'],
-        shuffle=True,
-        num_workers=0,  # 避免多进程问题
-        pin_memory=False
-    )
-    val_loader = DataLoader(
-        val_dataset,
-        batch_size=CONFIG['batch_size'],
-        shuffle=False,
-        num_workers=0,
-        pin_memory=False
-    )
+    train_loader_kwargs = {
+        'batch_size': CONFIG['batch_size'],
+        'shuffle': True,
+        'num_workers': num_workers,
+        'pin_memory': pin_memory,
+    }
+    val_loader_kwargs = {
+        'batch_size': CONFIG['batch_size'],
+        'shuffle': False,
+        'num_workers': num_workers,
+        'pin_memory': pin_memory,
+    }
+    if num_workers > 0:
+        train_loader_kwargs['persistent_workers'] = True
+        val_loader_kwargs['persistent_workers'] = True
+        train_loader_kwargs['prefetch_factor'] = prefetch_factor
+        val_loader_kwargs['prefetch_factor'] = prefetch_factor
+
+    train_loader = DataLoader(train_dataset, **train_loader_kwargs)
+    val_loader = DataLoader(val_dataset, **val_loader_kwargs)
     
     if CONFIG.get('use_asymmetry_constraint', False):
         try:
@@ -580,6 +614,9 @@ def main():
         'use_denoising': CONFIG['use_denoising'],
         'use_spine_aware': CONFIG['use_spine_aware'],
         'use_kalman': CONFIG['use_kalman'],
+        'use_flow_geo_condition': CONFIG.get('use_flow_geo_condition', True),
+        'use_task_uncertainty_calibration': CONFIG.get('use_task_uncertainty_calibration', True),
+        'use_fused_cobb_as_final': CONFIG.get('use_fused_cobb_as_final', True),
         'nflow_module': CONFIG['nflow_module'],
         'aug_channel': CONFIG['aug_channel'],
         'use_encoder_mask': False,  # 关闭 encoder mask，使 keypoint/centerline 与 center 维度一致，几何损失可参与训练
@@ -604,6 +641,7 @@ def main():
         progress = (epoch - warmup) / max(1, CONFIG['num_epochs'] - warmup)
         return lr_min / CONFIG['lr'] + (1 - lr_min / CONFIG['lr']) * 0.5 * (1 + np.cos(np.pi * progress))
     scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=_lr_lambda)
+    scaler = torch.amp.GradScaler('cuda', enabled=use_amp)
     
     # 4. 训练（早停 + 只保存最佳）
     print("\n[4/4] 开始训练（早停 + 最佳 checkpoint）...")
@@ -620,8 +658,8 @@ def main():
     for epoch in range(1, CONFIG['num_epochs'] + 1):
         start_time = time.time()
         
-        train_loss, train_mae = train_epoch(model, train_loader, optimizer, device)
-        val_mae, recon_error = validate(model, val_loader, device)
+        train_loss, train_mae = train_epoch(model, train_loader, optimizer, device, use_amp=use_amp, scaler=scaler)
+        val_mae, recon_error = validate(model, val_loader, device, use_amp=use_amp)
         scheduler.step()
         
         elapsed = time.time() - start_time
@@ -668,10 +706,11 @@ def main():
     model.eval()
     with torch.no_grad():
         sample = val_dataset[0]
-        noisy = sample['noisy_points'].unsqueeze(0).to(device)
-        clean = sample['clean_points'].unsqueeze(0).to(device)
-        
-        outputs = model(noisy, clean, training=False)
+        noisy = sample['noisy_points'].unsqueeze(0).to(device, non_blocking=True)
+        clean = sample['clean_points'].unsqueeze(0).to(device, non_blocking=True)
+
+        with _autocast_context(device, use_amp):
+            outputs = model(noisy, clean, training=False)
         
         pred_cobb = outputs['cobb_angle'].item()
         true_cobb = sample['targets']['cobb_angle'].item()

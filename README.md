@@ -22,6 +22,14 @@
 - **不确定性估计**：提供预测置信度
 - **灵活配置**：支持分阶段训练和端到端训练
 
+### 近期关键更新（2026-04）
+
+- **Stage 1 深耦合几何先验**：在 Flow 的 coupling 变换中引入几何条件（`y_relative` / `curvature` / `continuity`），并新增 `geometry_inner_loss`，实现“层内约束 + 层外约束”双路径。
+- **Stage 3 任务级不确定性校准**：为 Cobb/端椎/关键点/中心线新增校准不确定性输出（`uncertainty_*_cal`），用于跨任务置信度融合。
+- **融合 Cobb 最终输出**：新增 `cobb_angle_fused` 与 `cobb_angle_final`，可通过开关选择是否将融合结果作为最终 Cobb。
+- **损失函数增强**：`UnifiedSpineLoss` 新增 `geo_inner_weight`、`calibration_weight`、`fused_cobb_weight` 对应的训练项聚合。
+- **消融扩展**：`ablation_run.py` 新增 `M6 +Stage1InnerGeo`、`M7 +Stage3CalibFusion`、`M8 +FullDeep`，用于验证深耦合与校准融合增益。
+
 ## 项目结构
 
 ```
