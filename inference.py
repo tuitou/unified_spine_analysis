@@ -195,9 +195,11 @@ class SpineAnalyzer:
         # 解析结果
         result = {}
         
-        # Cobb 角（回归头）
+        # Cobb 角（基础回归头）
         cobb_reg = float(outputs['cobb_angle'].cpu().numpy().squeeze())
         result['cobb_angle_reg'] = cobb_reg
+        if 'cobb_angle_fused' in outputs:
+            result['cobb_angle_fused'] = float(outputs['cobb_angle_fused'].cpu().numpy().squeeze())
         
         # 几何约束：从 centerline / keypoint / vertebrae 估计 Cobb，与回归头融合以降低 MAE
         cobb_geom, geom_valid = 0.0, False
@@ -209,7 +211,9 @@ class SpineAnalyzer:
                 )
         uncertainty = float(outputs.get('uncertainty', 0.0).cpu().numpy().squeeze()) if 'uncertainty' in outputs else 0.0
         
-        if geom_valid:
+        if 'cobb_angle_final' in outputs:
+            cobb_angle = float(outputs['cobb_angle_final'].cpu().numpy().squeeze())
+        elif geom_valid:
             cobb_angle = fuse_cobb_with_geometry(cobb_reg, cobb_geom, uncertainty)
             result['cobb_angle_geom'] = cobb_geom
         else:
@@ -220,6 +224,14 @@ class SpineAnalyzer:
         if 'uncertainty' in outputs:
             result['uncertainty'] = uncertainty
             result['confidence'] = float(1.0 / (1.0 + uncertainty))
+        if 'uncertainty_cobb_cal' in outputs:
+            result['uncertainty_cobb_cal'] = float(outputs['uncertainty_cobb_cal'].cpu().numpy().squeeze())
+        if 'uncertainty_vertebrae_cal' in outputs:
+            result['uncertainty_vertebrae_cal'] = float(outputs['uncertainty_vertebrae_cal'].cpu().numpy().squeeze())
+        if 'uncertainty_keypoint_cal' in outputs:
+            result['uncertainty_keypoint_cal'] = float(outputs['uncertainty_keypoint_cal'].cpu().numpy().squeeze())
+        if 'uncertainty_centerline_cal' in outputs:
+            result['uncertainty_centerline_cal'] = float(outputs['uncertainty_centerline_cal'].cpu().numpy().squeeze())
         
         # 端椎检测
         if 'end_vertebrae_logits' in outputs:
