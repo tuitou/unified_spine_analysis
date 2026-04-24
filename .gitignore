@@ -1,0 +1,16 @@
+figure/
+figures/
+paper/build/
+paper/figs/
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+
+unified_spine_analysis/data/
+unified_spine_analysis/datalists/
+unified_spine_analysis/logs/
+unified_spine_analysis/ablation_outputs_*/
+unified_spine_analysis/ablation_results_collected/
+unified_spine_analysis/**/__pycache__/
+unified_spine_analysis/**/*.pyc
+unified_spine_analysis/*.pth

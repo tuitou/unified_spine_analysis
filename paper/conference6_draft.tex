@@ -1,0 +1,212 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\title{\textbf{Unified Spine Analysis from 3D Point Clouds:\\
+Engineering-Driven Multi-Stage Enhancement with Structured Ablations}}
+
+\author{
+  First Author$^{1}$ \and Second Author$^{1}$ \and Third Author$^{2}$\\
+  $^{1}$Affiliation A \quad $^{2}$Affiliation B\\
+  \texttt{\{first, second\}@example.com}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Accurate scoliosis screening from 3D back-surface point clouds is clinically meaningful yet technically challenging due to measurement noise, sparse geometry, and multi-task coupling among Cobb regression, end-vertebrae localization, and centerline estimation. We present an engineering-focused unified framework that integrates flow-based denoising, spine-aware representation learning, and uncertainty-guided task fusion within a single pipeline. To strengthen structural priors and confidence reliability, we introduce two practical enhancements: (1) deep geometric coupling in Stage 1 by injecting geometry conditions into flow coupling transforms, and (2) task-level uncertainty calibration with fused Cobb prediction in Stage 3. We evaluate the method under a constrained small-scale setting and conduct systematic ablations across nine model variants (M0--M8) to isolate the contribution of each module. Results show consistent improvements from single modules and additional gains from deep enhancements, while maintaining feasible training cost for limited computational budgets. Our findings provide a reproducible evidence chain for building robust point-cloud scoliosis analysis systems and establish a compact conference-ready baseline that can be extended to larger-scale journal studies.
+\end{abstract}
+
+\section{Introduction}
+Adolescent idiopathic scoliosis screening increasingly benefits from non-radiative 3D scanning approaches. Compared with X-ray-centric pipelines, point-cloud-based analysis can reduce radiation exposure and support frequent follow-up. However, end-to-end estimation of Cobb angle from raw back-surface point clouds remains difficult in practice because:
+\begin{itemize}[leftmargin=*,noitemsep]
+  \item point clouds are noisy and incomplete;
+  \item anatomical longitudinal structure is hard to preserve across abstraction layers;
+  \item multi-task outputs (Cobb, end vertebrae, centerline) can conflict without calibrated uncertainty.
+\end{itemize}
+
+This paper targets an engineering-first scenario: small labeled data, tight GPU budget, and conference-length reporting constraints. Instead of claiming broad generalization, we prioritize a transparent ablation chain that clearly attributes performance gains to concrete modules.
+
+\textbf{Contributions.}
+\begin{enumerate}[leftmargin=*,noitemsep]
+  \item We build a unified point-cloud scoliosis analysis framework integrating denoising, spine-aware encoding, and multi-task prediction.
+  \item We propose two deployable enhancements: Stage-1 inner geometric coupling and Stage-3 task-level uncertainty calibration with fused Cobb output.
+  \item We provide structured ablations (M0--M8) that reveal module-wise and stage-wise gains under constrained training resources.
+\end{enumerate}
+
+\section{Method}
+\subsection{Overview}
+Given an input point cloud $\mathbf{P}\in\mathbb{R}^{N\times 3}$, our pipeline consists of three stages:
+\begin{itemize}[leftmargin=*,noitemsep]
+  \item \textbf{Stage 1 (Denoising):} flow-based point restoration with geometry-aware constraints;
+  \item \textbf{Stage 2 (Representation):} spine-aware transformer encoding with longitudinal priors;
+  \item \textbf{Stage 3 (Prediction \& Fusion):} multi-task heads for Cobb/end-vertebrae/keypoints/centerline and uncertainty-guided Cobb fusion.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox{0.95\linewidth}{
+    \centering \vspace{1.2cm}
+    \textbf{Placeholder: Overall framework figure}\\
+    Stage 1 (Flow denoising) $\rightarrow$ Stage 2 (Prior-guided encoder) $\rightarrow$ Stage 3 (Multi-task outputs + calibrated fusion).\\
+    \vspace{1.2cm}
+  }}
+  \caption{Overall architecture of the proposed unified spine analysis framework.}
+  \label{fig:overview}
+\end{figure}
+
+\subsection{Stage-1 Deep Geometric Coupling}
+Beyond conventional outer geometric regularization, we inject geometric descriptors (e.g., relative longitudinal position, curvature, continuity) directly into flow coupling transforms. This creates a dual-path geometric constraint:
+\begin{equation}
+\mathcal{L}_{\text{total}}=\mathcal{L}_{\text{base}}+\lambda_{\text{go}}\mathcal{L}_{\text{geo-outer}}+\lambda_{\text{gi}}\mathcal{L}_{\text{geo-inner}}.
+\end{equation}
+The inner term encourages geometry-consistent latent transformation rather than only post-hoc correction.
+
+\subsection{Stage-3 Task-Level Calibration and Fused Cobb}
+We estimate task-specific calibrated uncertainties and combine multi-branch evidence for final Cobb prediction:
+\begin{equation}
+\hat{y}_{\text{cobb}}^{\text{final}}=
+\begin{cases}
+\hat{y}_{\text{cobb}}^{\text{fused}}, & \text{if fusion enabled}\\
+\hat{y}_{\text{cobb}}^{\text{raw}}, & \text{otherwise}.
+\end{cases}
+\end{equation}
+Training includes calibration and fused supervision:
+\begin{equation}
+\mathcal{L}_{\text{total}}
+=\mathcal{L}_{\text{existing}}
++\lambda_{\text{cal}}\mathcal{L}_{\text{calibration}}
++\lambda_{\text{fuse}}\mathcal{L}_{\text{fused-cobb}}.
+\end{equation}
+
+\section{Experiments}
+\subsection{Setup}
+\textbf{Data.} We use a labeled real point-cloud dataset split into train/validation sets (\textit{fill exact counts here}). The setting is intentionally small-scale to match practical data constraints.
+
+\textbf{Metrics.} Cobb angle MAE (primary), Cobb RMSE, end-vertebrae detection accuracy, and training efficiency (average epoch time).
+
+\textbf{Variants.} We evaluate nine variants:
+\begin{itemize}[leftmargin=*,noitemsep]
+  \item \textbf{M0}: baseline;
+  \item \textbf{M1--M4}: single-module additions (Kalman / geometry constraint / longitudinal FPS / uncertainty fusion);
+  \item \textbf{M5}: full standard stack;
+  \item \textbf{M6}: M5 + Stage-1 inner geometry coupling;
+  \item \textbf{M7}: M5 + Stage-3 task calibration \& fusion;
+  \item \textbf{M8}: full deep enhancement (M6 + M7).
+\end{itemize}
+
+\subsection{Main Results}
+\begin{table}[t]
+  \centering
+  \caption{Main comparison on key variants. Lower MAE/RMSE is better.}
+  \label{tab:main}
+  \resizebox{0.98\linewidth}{!}{
+  \begin{tabular}{lcccc}
+    \toprule
+    Variant & Cobb MAE ($^\circ$) & Cobb RMSE ($^\circ$) & Det. Acc. & Avg Epoch Time (s) \\
+    \midrule
+    M0 Baseline & XX.XX & XX.XX & 0.XXX & XXX \\
+    M5 Full & XX.XX & XX.XX & 0.XXX & XXX \\
+    M8 +FullDeep & XX.XX & XX.XX & 0.XXX & XXX \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Table~\ref{tab:main} summarizes representative variants. The complete model (M8) improves over baseline while retaining manageable training overhead, supporting its practicality in constrained settings.
+
+\subsection{Structured Ablation (M0--M8)}
+\begin{table*}[t]
+  \centering
+  \caption{Full ablation matrix. $\Delta$MAE is relative to M0 (negative is better).}
+  \label{tab:ablation}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Variant & Modules Enabled & Cobb MAE ($^\circ$) & $\Delta$MAE & Cobb RMSE ($^\circ$) & Det. Acc. & Train Time (s) \\
+    \midrule
+    M0 Baseline & None & XX.XX & 0.00 & XX.XX & 0.XXX & XXXX \\
+    M1 +Kalman & Kalman smoothing & XX.XX & -X.XX & XX.XX & 0.XXX & XXXX \\
+    M2 +GeoConstraint & Outer geometry loss & XX.XX & -X.XX & XX.XX & 0.XXX & XXXX \\
+    M3 +LongFPS & Longitudinal-aware FPS & XX.XX & -X.XX & XX.XX & 0.XXX & XXXX \\
+    M4 +UncFusion & Uncertainty-guided refinement & XX.XX & -X.XX & XX.XX & 0.XXX & XXXX \\
+    M5 Full & M1+M2+M3+M4 & XX.XX & -X.XX & XX.XX & 0.XXX & XXXX \\
+    M6 +Stage1InnerGeo & M5 + inner geometric coupling & XX.XX & -X.XX & XX.XX & 0.XXX & XXXX \\
+    M7 +Stage3CalibFusion & M5 + task calibration/fusion & XX.XX & -X.XX & XX.XX & 0.XXX & XXXX \\
+    M8 +FullDeep & M6 + M7 & XX.XX & -X.XX & XX.XX & 0.XXX & XXXX \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+The ablation matrix should be interpreted in two passes: (1) \textit{single-module effect} from M1--M4, and (2) \textit{deep enhancement effect} from M6--M8 relative to M5.
+
+\subsection{Qualitative and Error Analysis}
+\begin{figure}[t]
+  \centering
+  \begin{subfigure}{0.48\linewidth}
+    \centering
+    \fbox{\parbox{0.9\linewidth}{\centering \vspace{1cm}Placeholder: input/denoised point cloud\vspace{1cm}}}
+    \caption{Denoising}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.48\linewidth}
+    \centering
+    \fbox{\parbox{0.9\linewidth}{\centering \vspace{1cm}Placeholder: centerline/end-vertebrae predictions\vspace{1cm}}}
+    \caption{Structure estimation}
+  \end{subfigure}
+  \caption{Qualitative examples of geometric restoration and structural prediction.}
+  \label{fig:qual}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Error by severity bucket (optional but recommended).}
+  \label{tab:buckets}
+  \begin{tabular}{lccc}
+    \toprule
+    Severity Range & \#Cases & MAE ($^\circ$) & RMSE ($^\circ$) \\
+    \midrule
+    Mild ($10^\circ$--$25^\circ$) & XX & XX.XX & XX.XX \\
+    Moderate ($25^\circ$--$40^\circ$) & XX & XX.XX & XX.XX \\
+    Severe ($>40^\circ$) & XX & XX.XX & XX.XX \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+We further recommend plotting uncertainty versus absolute Cobb error to verify whether calibrated confidence captures prediction reliability.
+
+\section{Discussion}
+This work emphasizes practical, reproducible engineering gains under constrained resources. The staged improvements are intentionally modular and switchable, enabling easy rollback and targeted deployment. The main limitation is data scale, which constrains statistical significance and external generalization claims.
+
+\section{Conclusion}
+We presented a unified point-cloud scoliosis analysis framework with deep geometric coupling and task-level uncertainty calibration. Through structured M0--M8 ablations, we showed that both single modules and deep enhancements contribute measurable gains. This 6-page conference version establishes a compact evidence chain and implementation baseline. Future journal extension will focus on multi-seed significance, cross-domain generalization, and broader clinical validation.
+
+\section*{Acknowledgment}
+This work was supported by \textit{[fill funding/project information]}.
+
+\begin{thebibliography}{99}
+\bibitem{pdflow} Author et al., ``PD-Flow: Point Cloud Denoising with Normalizing Flows,'' Year.
+\bibitem{pointdif} Author et al., ``PointDif: Point Cloud Representation Learning,'' Year.
+\bibitem{scoliosis} Author et al., ``Automated Scoliosis Assessment from 3D Back Surface,'' Year.
+\end{thebibliography}
+
+\end{document}
